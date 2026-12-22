@@ -149,7 +149,7 @@ const AUFGABEN = {
   4: "<b>Prüft</b>, ob die Erzählung ohne die Schwester noch funktioniert. <b>Ordnet</b> danach die Aussagen zu.",
   5: "<b>Informiert</b> euch über die Hintergründe. Überlegt bei jeder Karte zuerst selbst und dreht sie dann um.",
   6: "<b>Erläutert</b>, welche Wirkung die mögliche Ergänzung auf das Bild der Mutter und auf Mose hat.",
-  7: "<b>Beantwortet</b> acht Fragen zu allem, was ihr in der Einheit zur historisch-kritischen Exegese gelernt habt."
+  7: "<b>Beantwortet</b> acht Fragen zu allem, was ihr in der Einheit bisher gelernt habt."
 };
 
 /* --------------------------------------------------------------------------
@@ -207,19 +207,6 @@ const NOTIZ_SCHICHTEN = {
 };
 
 /* --------------------------------------------------------------------------
-   Quellen: nur geprüfte Angaben. In den Karten über das Kürzel genannt.
-   -------------------------------------------------------------------------- */
-const QUELLEN = {
-  schmid: "Konrad Schmid: Moses Geburt und ihr literarisches Nachleben. In: Walter Bührer (Hg.): Schriftgelehrte Fortschreibungs- und Auslegungsprozesse (FAT II/108), Tübingen 2019, S. 159-177.",
-  gerhards: "Meik Gerhards: Die Aussetzungsgeschichte des Mose (WMANT 109), Neukirchen-Vluyn 2006, vorgestellt von Reinhard Achenbach in: Theologische Literaturzeitung 7/2008, Sp. 790-791.",
-  obiorah: "M. J. Obiorah / N. C. Okafor: Moses’ mother in Exodus 2:1-10. In: Acta Theologica 40/1 (2020), S. 83-101, hier S. 87.",
-  sargon: "Text der Legende nach George A. Barton: Archaeology and the Bible, 3. Auflage, Philadelphia 1920, S. 310 (online: Internet Ancient History Sourcebook, Fordham University).",
-  spoelstra: "Joshua J. Spoelstra: Hebrew tevah. In: Journal for Semitics 23/2i (2014), S. 484-499, hier S. 484-485.",
-  gertz: "Jan Christian Gertz: Mose. In: WiBiLex, Das wissenschaftliche Bibellexikon im Internet, 2008.",
-  schneider: "Thomas Schneider: Moses’ Name Is Semitic, Not Egyptian. In: TheTorah.com, 2026."
-};
-
-/* --------------------------------------------------------------------------
    Station 5: Hintergrundkarten (bild = Name der kleinen Zeichnung)
    -------------------------------------------------------------------------- */
 const KARTEN = [
@@ -230,10 +217,9 @@ const KARTEN = [
     absaetze: [
       "<b>Die Mutter erscheint in einem anderen Licht.</b> Ohne V. 4 und V. 7-9 setzt sie ihr Kind aus und verschwindet aus der Erzählung. Mit diesen Versen bleibt jemand aus der Familie in der Nähe, und sie bekommt ihr Kind zurück. Sie ist keine Frau, die ihr Kind aufgibt, sondern eine Mutter, die alles tut, damit es überlebt.",
       "<b>Mose bleibt mit seinem Volk verbunden.</b> Er wächst zwar am Hof des Pharao auf, wird aber zuerst von seiner hebräischen Mutter versorgt. Für spätere Leserinnen und Leser war das wichtig, weil Mose der Anführer Israels wird.",
-      "<b>Was sagt die Forschung?</b> Konrad Schmid hält es für vergleichsweise breit anerkannt, dass Ex 2,4.7-10a später eingefügt wurde. Meik Gerhards ordnet fast dieselben Verse einer Bearbeitung zu und verbindet sie mit den mutigen Hebammen in Ex 1,15-20. Beweisen lässt sich das nicht, denn eine Fassung ohne die Schwester ist nicht erhalten."
+      "<b>Was sagt die Forschung?</b> Dass die Verse mit der Schwester später eingefügt wurden, ist vergleichsweise breit anerkannt. Manche verbinden sie mit der Erzählung von den mutigen Hebammen in Ex 1,15-20. Beweisen lässt sich das nicht, denn eine Fassung ohne die Schwester ist nicht erhalten."
     ],
-    merke: "Eine Ergänzung ist kein Fehler. Sie zeigt, was späteren Menschen an der Erzählung wichtig war.",
-    quellen: ["schmid", "gerhards", "obiorah"]
+    merke: "Eine Ergänzung ist kein Fehler. Sie zeigt, was späteren Menschen an der Erzählung wichtig war."
   },
   {
     bild: "korb", kurz: "Das Kind im Korb",
@@ -251,10 +237,9 @@ const KARTEN = [
       ["Später", "Er wird König.", "Er führt Israel aus Ägypten."]
     ],
     nachTabelle: [
-      "Solche Geschichten erzählen: Aus einem bedrohten Kind wird ein besonderer Mensch. Meik Gerhards hält es für plausibel, dass die biblischen Erzähler die Legende kannten und bewusst abwandelten. Sicher ist das nicht."
+      "Solche Geschichten erzählen: Aus einem bedrohten Kind wird ein besonderer Mensch. Manche Forschende halten es für plausibel, dass die biblischen Erzähler die Legende kannten und bewusst abwandelten. Sicher ist das nicht."
     ],
-    merke: "Traditionsgeschichte und religionsgeschichtlicher Vergleich fragen, welche bekannten Motive ein Text aufnimmt und was er daraus macht.",
-    quellen: ["sargon", "gerhards"]
+    merke: "Traditionsgeschichte und religionsgeschichtlicher Vergleich fragen, welche bekannten Motive ein Text aufnimmt und was er daraus macht."
   },
   {
     bild: "arche", kurz: "Korb und Arche",
@@ -265,8 +250,7 @@ const KARTEN = [
       "Eigentlich haben beide wenig gemeinsam: Die Arche ist riesig, der Korb winzig. Gerade deshalb gilt das gleiche Wort als bewusste Verbindung. Wer die eine Erzählung liest, soll an die andere denken.",
       "<b>Die Gemeinsamkeiten:</b> Wasser bedroht das Leben. Ein mit Pech abgedichteter Kasten schützt davor. Weder die Arche noch der Korb lassen sich steuern, die Geretteten sind auf Hilfe angewiesen. Und beide Male geht es nach der Rettung für viele weiter: bei Noah für die Menschheit, bei Mose für Israel."
     ],
-    merke: "Ein einziges seltenes Wort kann zwei Erzählungen miteinander verbinden.",
-    quellen: ["spoelstra"]
+    merke: "Ein einziges seltenes Wort kann zwei Erzählungen miteinander verbinden."
   },
   {
     bild: "nil", kurz: "Rettung im Nil",
@@ -277,8 +261,7 @@ const KARTEN = [
       "Auch die Retterin überrascht: Ausgerechnet die Tochter des Pharao widersetzt sich dem Befehl ihres Vaters. In der heutigen Fassung bezahlt sie sogar die Mutter dafür, das Kind zu stillen (V. 9).",
       "Die Ironie geht weiter: Der Pharao wollte die Jungen töten und die Mädchen leben lassen. Doch gerade Frauen durchkreuzen seinen Plan, zuerst die Hebammen (Ex 1,15-21), dann die Mutter, die Schwester und seine eigene Tochter. So wächst an seinem Hof der Mann heran, der Israel aus Ägypten führen wird."
     ],
-    merke: "Die Erzählung zeigt einen mächtigen Herrscher, dessen Plan an mutigen Menschen scheitert, die er unterschätzt.",
-    quellen: ["Bibelstellen: Ex 1,15-22 und Ex 2,1-10."]
+    merke: "Die Erzählung zeigt einen mächtigen Herrscher, dessen Plan an mutigen Menschen scheitert, die er unterschätzt."
   },
   {
     bild: "name", kurz: "Der Name Mose",
@@ -287,10 +270,9 @@ const KARTEN = [
     absaetze: [
       "<b>Im Text:</b> Die Prinzessin leitet den Namen <i>Mosche</i> von <i>maschah</i> ab, „herausziehen“. Dass sie Hebräisch konnte, ist unwahrscheinlich. Die Erklärung richtet sich an die hebräischen Leserinnen und Leser. Sie sagt mehr über die Erzähler als über die Prinzessin.",
       "<b>Ein Wortspiel mit Tiefgang:</b> Genau genommen bedeutet die Form <i>Mosche</i> eher „der Herausziehende“ als „der Herausgezogene“. Das passt zu dem, was Mose später tut: Er führt sein Volk aus Ägypten heraus.",
-      "<b>In der Forschung:</b> Oft wird der Name aus dem Ägyptischen erklärt. Dort steckt <i>mose</i> in Namen wie Thutmosis und bedeutet etwa „geboren“ oder „Kind“. Das ist aber umstritten: Der Ägyptologe Thomas Schneider hält den Namen aus sprachlichen Gründen für semitisch."
+      "<b>In der Forschung:</b> Oft wird der Name aus dem Ägyptischen erklärt. Dort steckt <i>mose</i> in Namen wie Thutmosis und bedeutet etwa „geboren“ oder „Kind“. Das ist aber umstritten: Manche halten den Namen aus sprachlichen Gründen für semitisch, also mit dem Hebräischen verwandt."
     ],
-    merke: "Namenserklärungen in der Bibel sind oft Deutungen. Sie erzählen, was ein Mensch für andere bedeutet.",
-    quellen: ["gertz", "schneider"]
+    merke: "Namenserklärungen in der Bibel sind oft Deutungen. Sie erzählen, was ein Mensch für andere bedeutet."
   }
 ];
 
@@ -307,24 +289,30 @@ const ERLAEUTERN = {
     "Für spätere Leserinnen und Leser könnte das wichtig gewesen sein, weil …"
   ],
   pruefliste: [
-    "Wir vergleichen das Bild der Mutter mit und ohne Schwester.",
-    "Wir erklären, was sich für Mose und sein Volk ändert.",
-    "Wir belegen unsere Aussagen mit Versen.",
-    "Wir machen deutlich, dass die Ergänzung eine Vermutung ist."
+    "Das Bild der Mutter mit und ohne Schwester wird verglichen.",
+    "Es wird erklärt, was sich für Mose und sein Volk ändert.",
+    "Die Aussagen werden mit Versen belegt.",
+    "Es wird deutlich, dass die Ergänzung eine Vermutung ist."
   ]
 };
 
 /* --------------------------------------------------------------------------
-   Station 7: Einstieg ins Quiz
+   Station 7: Startbild des Zwischenquiz
    -------------------------------------------------------------------------- */
 const QUIZ_START = {
-  titel: "Rückblick auf die ganze Einheit",
-  text: "Bis hierher ging es um Mose. Die Literarkritik ist aber nur einer von mehreren Arbeitsschritten der historisch-kritischen Exegese. Das Quiz führt euch deshalb noch einmal durch die ganze Einheit. Über jeder Frage steht, zu welchem Thema sie gehört.",
-  themen: "Das kommt vor:"
+  titel: "Zwischenquiz",
+  frage: "Was wisst ihr schon über die historisch-kritische Exegese?",
+  text: "Jetzt geht es nicht mehr nur um Mose, sondern um alle Arbeitsschritte, die ihr bisher kennt.",
+  knopf: "Quiz starten",
+  weg: [
+    { titel: "Bisher", text: "Josephus, Zwei-Quellen-Theorie, leeres Grab, Nachrichtenkette, Mose" },
+    { titel: "Jetzt", text: "Zwischenquiz: Was sitzt schon?" },
+    { titel: "Danach", text: "Die Einheit geht weiter, zum Beispiel mit der feministischen Auslegung." }
+  ]
 };
 
 /* --------------------------------------------------------------------------
-   Station 7: Quiz zur ganzen Einheit
+   Station 7: Zwischenquiz zur bisherigen Einheit
    thema       Etikett über der Frage (woher kennen wir das?)
    richtig     die richtige Antwort
    falsch      drei falsche Antworten (die Reihenfolge wird gemischt)

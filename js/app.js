@@ -4,8 +4,8 @@
 (() => {
   "use strict";
 
-  const STATIONEN = ["Lesen", "Stolpersteine", "Vermutung", "Schichten", "Hintergründe", "Erläutern", "Quiz"];
-  const TITEL = ["Lesen", "Stolpersteine finden", "Eine Vermutung entwickeln", "Schichten freilegen", "Warum steht das da?", "Erläutern", "Abschlussquiz"];
+  const STATIONEN = ["Lesen", "Stolpersteine", "Vermutung", "Schichten", "Hintergründe", "Erläutern", "Zwischenquiz"];
+  const TITEL = ["Lesen", "Stolpersteine finden", "Eine Vermutung entwickeln", "Schichten freilegen", "Warum steht das da?", "Erläutern", "Zwischenquiz"];
   const SPEICHER = "spurensuche-im-schilf-v2";
   const STEINE = VERSE.filter((v) => v.stolperstein).map((v) => v.nr);
   const SCHWESTERVERSE = VERSE.filter((v) => v.schicht === "ergaenzung").map((v) => v.nr);
@@ -421,8 +421,7 @@
         <div class="seite hinten"><p class="fundtitel">${k.frage}</p>${k.absaetze.map(absatz).join("")}
           ${k.tabelle ? `<table>${k.tabelle.map((z, i) => `<tr>${z.map((f, j) => (i === 0 || j === 0 ? `<th>${f}</th>` : `<td>${f}</td>`)).join("")}</tr>`).join("")}</table>` : ""}
           ${(k.nachTabelle || []).map(absatz).join("")}
-          <p class="merke"><b>Merkt euch:</b> ${k.merke}</p>
-          <div class="quellen"><h4>Quellen</h4>${k.quellen.map((q) => absatz(QUELLEN[q] || q)).join("")}</div>
+          <p class="merke"><b>Merke:</b> ${k.merke}</p>
           <div class="reihe"><button type="button" class="knopf" data-wenden="0">Zurückdrehen</button>${naechste >= 0 ? `<button type="button" class="knopf voll" data-karte="${naechste}">Nächste Karte</button>` : ""}</div></div></div>`;
       wenden($("#hintergrund .wende-innen"), auf, true);
     };
@@ -457,7 +456,7 @@
       <div class="rechts">
         ${eigene ? `<section class="karte notizen"><h2>Eure Notizen</h2>${eigene}</section>` : ""}
         <section class="karte"><h2>Satzanfänge</h2><ul class="hilfen">${ERLAEUTERN.hilfen.map((h) => `<li>${h}</li>`).join("")}</ul></section>
-        <section class="karte"><h2>Prüft euren Text</h2>${ERLAEUTERN.pruefliste.map((p, i) => `<label class="haken"><input type="checkbox" data-punkt="${i}" ${stand.liste.includes(i) ? "checked" : ""}><span>${p}</span></label>`).join("")}</section>
+        <section class="karte"><h2>Checkliste</h2>${ERLAEUTERN.pruefliste.map((p, i) => `<label class="haken"><input type="checkbox" data-punkt="${i}" ${stand.liste.includes(i) ? "checked" : ""}><span>${p}</span></label>`).join("")}</section>
       </div></div>`;
     $$("[data-zitat]", buehne).forEach((p) => { p.textContent = stand.notizen[p.dataset.zitat]; });
     const zaehlen = () => {
@@ -515,40 +514,50 @@
     };
   }
 
+  /* Fächer aus drei Fragekarten für das Startbild */
+  const FAECHER = `<svg class="faecher" viewBox="0 0 260 220" aria-hidden="true" stroke="#5E5650" stroke-width="2.5" stroke-linejoin="round">
+    <g transform="rotate(-16 130 230)"><rect x="75" y="34" width="110" height="156" rx="12" fill="#CFBEAC"/></g>
+    <g transform="rotate(14 130 230)"><rect x="75" y="34" width="110" height="156" rx="12" fill="#DDD1C3"/></g>
+    <rect x="75" y="26" width="110" height="156" rx="12" fill="#FBF8F4"/><rect x="84" y="35" width="92" height="138" rx="7" fill="none" stroke="#9C8F84" stroke-width="1.5"/>
+    <path d="M108 86C108 62 152 62 152 88C152 106 130 106 130 124" fill="none" stroke="#8C6E54" stroke-width="10" stroke-linecap="round"/><circle cx="130" cy="146" r="6.5" fill="#8C6E54" stroke="none"/></svg>`;
+
   function quizZeigen() {
     const q = stand.quiz, feld = $("#quiz");
     $(".aufgabe", buehne).hidden = !!q;
     if (!q) {
-      feld.innerHTML = `<section class="karte quizstart"><h2>${QUIZ_START.titel}</h2><p>${QUIZ_START.text}</p>
-        <h4>${QUIZ_START.themen}</h4><ul class="themenliste">${QUIZ.map((f) => `<li>${f.thema}</li>`).join("")}</ul>
-        <div class="mitte"><button type="button" class="knopf voll gross" id="los">Quiz starten</button></div></section>`;
+      feld.innerHTML = `<section class="quizstart">${FAECHER}<div>
+          <h2>${QUIZ_START.titel}</h2><p class="startfrage">${QUIZ_START.frage}</p><p>${QUIZ_START.text}</p>
+          <button type="button" class="startknopf" id="los">${QUIZ_START.knopf}</button></div></section>
+        <ol class="weg">${QUIZ_START.weg.map((w, i) => `<li class="${i === 1 ? "jetzt" : ""}"><h3>${w.titel}</h3><p>${w.text}</p></li>`).join("")}</ol>`;
       return;
     }
     if (q.nr >= QUIZ.length) {
-      const p = punkte();
+      const p = punkte(), umfang = 2 * Math.PI * 52;
       feld.innerHTML = `<div class="zwei"><section class="karte ergebnis"><h2 id="quiz-fokus" tabindex="-1">Euer Ergebnis</h2>
-          <p class="punkte">${p} von ${QUIZ.length} Punkten</p>
+          <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke-width="10"><circle cx="60" cy="60" r="52" stroke="#DDD1C3"/>
+            ${p ? `<circle class="bogen" cx="60" cy="60" r="52" stroke="#6F7F62" stroke-linecap="round" stroke-dasharray="${(umfang * p) / QUIZ.length} ${umfang}" transform="rotate(-90 60 60)"/>` : ""}</svg>
+            <p><b>${p}</b> von ${QUIZ.length}</p></div>
           <p>${EINORDNUNG.find((x) => p >= x.ab).text}</p>
           <div class="mitte"><button type="button" class="knopf" id="nochmal">Quiz wiederholen</button></div></section>
         <section class="karte"><h2>Rückblick</h2><ul class="rueckblick">${QUIZ.map((f, i) => `<li>${q.antworten[i] === 0 ? HAKEN : KREUZ}<span>${f.thema}: <b>${f.richtig}</b></span></li>`).join("")}</ul></section></div>
-        <section class="karte ausblick"><img src="assets/ichthys.svg" alt="Fisch, Zeichen des Christentums"><p>${AUSBLICK}</p></section>`;
+        <section class="karte ausblick"><img src="assets/ichthys.svg" alt="Fisch, Zeichen des Christentums"><div><h2>So geht es weiter</h2><p>${AUSBLICK}</p></div></section>`;
       return;
     }
     const f = QUIZ[q.nr], texte = [f.richtig, ...f.falsch];
     const gewaehlt = q.antworten[q.nr], fertig = gewaehlt !== undefined;
-    feld.innerHTML = `<section class="karte">
-      <div class="quizkopf"><span>Frage ${q.nr + 1} von ${QUIZ.length}</span><span>Punkte: ${punkte()}</span></div>
-      <div class="balken"><i style="width:${((q.nr + (fertig ? 1 : 0)) / QUIZ.length) * 100}%"></i></div>
-      ${schild("Thema: " + f.thema)}
-      <p class="frage" id="quiz-fokus" tabindex="-1">${f.frage}</p>
-      <div class="antworten">${q.reihenfolge[q.nr].map((i) => {
+    feld.innerHTML = `<div class="quizkopf"><ol class="punktreihe" aria-label="Fortschritt">${QUIZ.map((_, i) => {
+        const x = q.antworten[i], art = x === undefined ? "" : x === 0 ? "gut" : "schade";
+        return `<li class="${art} ${i === q.nr ? "dran" : ""}"><span class="nur-vorlesen">Frage ${i + 1}${art ? (x === 0 ? " richtig" : " falsch") : ""}</span></li>`;
+      }).join("")}</ol><span>${punkte()} ${punkte() === 1 ? "Punkt" : "Punkte"}</span></div>
+      <section class="tafel"><p class="nummer">Frage ${q.nr + 1} von ${QUIZ.length}</p>${schild(f.thema)}
+        <p class="frage" id="quiz-fokus" tabindex="-1">${f.frage}</p></section>
+      <div class="antworten">${q.reihenfolge[q.nr].map((i, platz) => {
         const art = !fertig ? "" : i === 0 ? "richtig" : i === gewaehlt ? "falsch" : "blass";
-        return `<button type="button" class="antwort ${art}" data-antwort="${i}" ${fertig ? "disabled" : ""}><span>${texte[i]}</span>${art === "richtig" ? HAKEN : art === "falsch" ? KREUZ : ""}</button>`;
+        return `<button type="button" class="antwort ${art}" data-antwort="${i}" ${fertig ? "disabled" : ""}><span class="buchstabe">${"ABCD"[platz]}</span><span class="wort">${texte[i]}</span>${art === "richtig" ? HAKEN : art === "falsch" ? KREUZ : ""}</button>`;
       }).join("")}</div>
       <div class="rueckmeldung" aria-live="polite">${fertig ? `
         <p class="${gewaehlt === 0 ? "gut" : "schade"} erscheint"><b>${gewaehlt === 0 ? "Richtig." : "Nicht ganz."}</b> ${f.erklaerung}</p>
-        <button type="button" class="knopf voll" id="naechste">${q.nr + 1 < QUIZ.length ? "Nächste Frage" : "Zum Ergebnis"}</button>` : ""}</div>
-    </section>`;
+        <button type="button" class="knopf voll gross" id="naechste">${q.nr + 1 < QUIZ.length ? "Nächste Frage" : "Zum Ergebnis"}</button>` : ""}</div>`;
   }
 
   /* ---------- Bedienung des Rahmens ------------------------------------------------ */

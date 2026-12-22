@@ -264,8 +264,6 @@ textarea::placeholder { color: #7A6F66; font-style: italic; }
 .denkt { font-style: italic; color: var(--braun); max-width: 32rem; }
 .s5 .hinten { justify-content: flex-start; }
 .merke { background: var(--taupe-hell); border-radius: 10px; padding: .6rem 1rem; }
-.quellen { font-size: .86rem; line-height: 1.3; color: var(--braun); }
-.quellen p + p { margin-top: .15rem; }
 table { border-collapse: collapse; width: 100%; font-size: 1.04rem; line-height: 1.28; }
 th, td { text-align: left; vertical-align: top; padding: .32rem .7rem .32rem 0; border-top: 1px solid var(--taupe); font-weight: 400; }
 tr:first-child > * { border-top: 0; font-weight: 600; }
@@ -284,14 +282,49 @@ th:first-child { color: var(--akzent); font-weight: 600; width: 6rem; }
 .haken { padding: .2rem 0; display: flex; gap: .7rem; align-items: center; min-height: 44px; line-height: 1.25; cursor: pointer; }
 .haken input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--akzent); }
 
-/* Station 7: Quiz */
-.quiz { max-width: 50rem; margin: 0 auto; }
-.quizkopf { display: flex; justify-content: space-between; align-items: baseline; color: var(--braun); }
-.balken { height: 6px; margin: .4rem 0 .9rem; border-radius: 3px; background: var(--taupe-hell); overflow: hidden; }
-.balken i { display: block; height: 100%; border-radius: 3px; background: var(--akzent); transition: width .4s; }
-.frage { font-size: 1.28rem; line-height: 1.32; margin-bottom: .9rem; }
+/* Station 7: Zwischenquiz */
+.quiz { max-width: 58rem; margin: 0 auto; }
+main.s7 { padding-bottom: .6rem; }
+.quizstart {
+  display: grid; grid-template-columns: 17rem 1fr; gap: 1.5rem; align-items: center; padding: 1.4rem 2.2rem 1.5rem 1.6rem;
+  background: var(--braun); color: #FFF; border-radius: 22px;
+}
+.faecher { width: 100%; height: auto; display: block; }
+.quizstart h2 { color: #FFF; font-size: 2.3rem; line-height: 1.25; letter-spacing: .2em; }
+.startfrage { font-size: 1.4rem; line-height: 1.25; font-weight: 600; margin: .3rem 0 .5rem; }
+.startknopf {
+  margin-top: 1.1rem; min-height: 64px; padding: .5rem 2.6rem; border: 0; border-radius: 999px;
+  background: var(--karte); color: var(--text); font-size: 1.35rem; font-weight: 600; transition: background-color .2s;
+}
+.startknopf:focus-visible { outline-color: #FFF; }
+@media (hover: hover) { .startknopf:hover { background: var(--taupe-hell); } }
+.weg { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin-top: var(--luecke); }
+.weg li { background: var(--karte-2); border: 1.5px solid transparent; border-radius: var(--radius); padding: .6rem 1.1rem .7rem; line-height: 1.28; }
+.weg h3 { font-size: .85rem; }
+.weg .jetzt { background: var(--karte); border-color: var(--akzent); font-weight: 600; }
+.quizkopf { display: flex; justify-content: space-between; align-items: center; margin-bottom: .6rem; font-weight: 600; font-size: 1.12rem; }
+.punktreihe { list-style: none; display: flex; gap: .55rem; }
+.punktreihe li { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--linie); background: var(--karte); }
+.punktreihe .dran { border-color: var(--akzent); outline: 2px solid var(--akzent); outline-offset: 2px; }
+.punktreihe .gut { background: var(--richtig); border-color: var(--richtig); padding: 0; }
+.punktreihe .schade { background: var(--falsch); border-color: var(--falsch); padding: 0; }
+.tafel {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .55rem; min-height: 11rem; padding: .9rem 2.4rem 1.1rem;
+  background: var(--braun); color: #FFF; border-radius: 22px; text-align: center;
+}
+.tafel .schildchen { align-self: center; background: var(--karte); color: var(--text); }
+.nummer { font-size: 1rem; opacity: .9; }
+.frage { font-size: 1.5rem; line-height: 1.28; text-wrap: balance; }
 .frage:focus { outline: none; }
-.antworten { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+.antworten { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: .8rem; }
+.antworten .antwort { min-height: 74px; font-size: 1.22rem; justify-content: flex-start; gap: .9rem; background: var(--karte); }
+.wort { flex: 1; }
+.buchstabe {
+  flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--taupe);
+  font-weight: 600; font-size: 1.15rem; line-height: 1;
+}
+.richtig .buchstabe { background: var(--richtig); color: #FFF; }
+.falsch .buchstabe { background: var(--falsch); color: #FFF; }
 .antwort {
   display: flex; align-items: center; justify-content: space-between; gap: .6rem; min-height: 60px; padding: .5rem 1.1rem;
   border: 1.5px solid var(--linie); border-radius: var(--radius); background: var(--karte-2); text-align: left; font-size: 1.12rem; line-height: 1.25;
@@ -302,20 +335,24 @@ th:first-child { color: var(--akzent); font-weight: 600; width: 6rem; }
 .antwort.richtig { background: #E1E6DA; border: 2.5px solid var(--richtig); }
 .antwort.falsch { background: #F0DDD6; border: 2.5px solid var(--falsch); }
 .antwort.blass { opacity: .55; }
-.rueckmeldung { min-height: 6.6rem; padding-top: .9rem; display: flex; gap: 1rem; align-items: center; }
-.rueckmeldung p { flex: 1; padding: .6rem 1rem; border-radius: var(--radius); }
+.antworten .antwort.richtig { background: #E1E6DA; }
+.antworten .antwort.falsch { background: #F0DDD6; }
+.rueckmeldung { min-height: 5rem; padding-top: .8rem; display: flex; gap: 1rem; align-items: center; }
+.rueckmeldung p { flex: 1; font-size: 1.08rem; }
 .rueckmeldung .gut b { color: #4F5E43; }
 .rueckmeldung .schade b { color: #87432F; }
-.quizstart p { font-size: 1.12rem; margin: .4rem 0 .9rem; }
-.themenliste { list-style: none; margin: .4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
-.themenliste li { background: var(--taupe-hell); border-radius: 999px; padding: .2rem 1rem .25rem; }
-.quiz .schildchen { display: inline-block; margin-bottom: .5rem; }
+.quiz .zwei { margin-top: 0; }
+.ergebnis { text-align: center; }
+.ring { position: relative; width: 9.5rem; margin: .5rem auto .6rem; }
+.ring svg { display: block; width: 100%; }
+.ring p { position: absolute; inset: 0; display: grid; place-content: center; line-height: 1.1; }
+.ring b { font-size: 2.8rem; line-height: 1; }
+.bogen { animation: bogen .9s ease-out both; }
+@keyframes bogen { from { stroke-dasharray: 0 400; } }
 .rueckblick { list-style: none; margin: .4rem 0 0; padding: 0; }
-.rueckblick li { display: flex; gap: .6rem; align-items: center; padding: .16rem 0; line-height: 1.25; }
-.ergebnis { text-align: center; padding: 1.6rem 1.5rem; }
-.punkte { font-size: 2.6rem; line-height: 1.2; margin: .3rem 0; }
-.ausblick { text-align: center; margin-top: var(--luecke); background: var(--taupe-hell); padding: 1.4rem 1.6rem; font-size: 1.24rem; }
-.ausblick img { width: 9.5rem; height: auto; display: block; margin: 0 auto .6rem; }
+.rueckblick li { display: flex; gap: .6rem; align-items: center; padding: .2rem 0; line-height: 1.25; }
+.ausblick { display: flex; align-items: center; gap: 1.6rem; margin-top: var(--luecke); background: var(--taupe-hell); padding: 1rem 1.8rem; font-size: 1.15rem; }
+.ausblick img { flex: none; width: 8rem; height: auto; }
 
 /* Fuß */
 .fuss {

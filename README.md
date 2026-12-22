@@ -10,9 +10,9 @@ Die App ist für iPads im Querformat und für den Beamer gebaut.
 2. **Stolpersteine:** jeden Vers beurteilen, danach erscheint die Erklärung.
 3. **Vermutung:** aus den Stolpersteinen selbst eine Hypothese zur Schwester entwickeln.
 4. **Schichten:** die Schicht ausblenden, Aussagen zuordnen, Notiz schreiben.
-5. **Hintergründe:** fünf Karten mit Quellen.
-6. **Erläutern:** eigener Text mit Satzanfängen und Prüfliste.
-7. **Quiz:** Rückblick auf die ganze Einheit.
+5. **Hintergründe:** fünf Karten mit Hintergrundwissen.
+6. **Erläutern:** eigener Text mit Satzanfängen und Checkliste.
+7. **Zwischenquiz:** Rückblick auf die bisherige Einheit.
 
 Jede Station öffnet sich erst, wenn die vorige bearbeitet ist. **Für die Lehrkraft:** Mit `?lehrkraft` am Ende der Adresse sind alle Stationen sofort offen, zum Beispiel <https://simfischer.github.io/Exegese-Mose/?lehrkraft>.
 
@@ -39,12 +39,24 @@ Alle Texte stehen in [`js/inhalte.js`](js/inhalte.js). Das geht auch direkt auf 
 | Aufgaben der Stationen | `AUFGABEN` |
 | Station 3, Fragen und Rückmeldungen | `VERMUTUNG` |
 | Station 4, Aussagen und Merksatz | `AUSSAGEN`, `MERKSATZ`, `NOTIZ_SCHICHTEN` |
-| Station 5, Karten und Quellen | `KARTEN`, `QUELLEN` |
-| Station 6, Satzanfänge und Prüfliste | `ERLAEUTERN` |
+| Station 5, Karten | `KARTEN` |
+| Station 6, Satzanfänge und Checkliste | `ERLAEUTERN` |
 | Quizfragen und Einstieg | `QUIZ`, `QUIZ_START` |
 | Sätze am Ende | `EINORDNUNG`, `AUSBLICK` |
 
 Texte stehen zwischen geraden Anführungszeichen `"…"`. Im Text selbst bitte nur die deutschen Zeichen „…“ verwenden, sonst startet die App nicht. Kursiv: `<i>…</i>`, fett: `<b>…</b>`.
+
+## Fachliteratur zu den Hintergründen (Station 5)
+
+Nicht im Volltext geprüft sind Schmid, Gerhards (nur über die Rezension) und Gertz.
+
+- Konrad Schmid: Moses Geburt und ihr literarisches Nachleben. In: Walter Bührer (Hg.): Schriftgelehrte Fortschreibungs- und Auslegungsprozesse (FAT II/108), Tübingen 2019, S. 159-177.
+- Meik Gerhards: Die Aussetzungsgeschichte des Mose (WMANT 109), Neukirchen-Vluyn 2006, vorgestellt von Reinhard Achenbach in: Theologische Literaturzeitung 7/2008, Sp. 790-791.
+- M. J. Obiorah / N. C. Okafor: Moses’ mother in Exodus 2:1-10. In: Acta Theologica 40/1 (2020), S. 83-101, hier S. 87.
+- Text der Legende nach George A. Barton: Archaeology and the Bible, 3. Auflage, Philadelphia 1920, S. 310 (online: Internet Ancient History Sourcebook, Fordham University).
+- Joshua J. Spoelstra: Hebrew tevah. In: Journal for Semitics 23/2i (2014), S. 484-499, hier S. 484-485.
+- Jan Christian Gertz: Mose. In: WiBiLex, Das wissenschaftliche Bibellexikon im Internet, 2008.
+- Thomas Schneider: Moses’ Name Is Semitic, Not Egyptian. In: TheTorah.com, 2026.
 
 ## Aufbau
 
