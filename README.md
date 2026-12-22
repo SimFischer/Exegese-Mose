@@ -9,9 +9,9 @@ Die App ist für iPads im Querformat und für den Beamer gebaut.
 1. **Lesen:** Text und Bild Vers für Vers erschließen.
 2. **Stolpersteine:** jeden Vers beurteilen, danach erscheint die Erklärung.
 3. **Vermutung:** aus den Stolpersteinen selbst eine Hypothese zur Schwester entwickeln.
-4. **Schichten:** die Schicht ausblenden, Aussagen zuordnen, Notiz schreiben.
+4. **Schichten:** die Schicht ausblenden, Aussagen zuordnen, danach zu zweit den Streitfall austragen und Indizien gewichten.
 5. **Hintergründe:** fünf Karten mit Hintergrundwissen.
-6. **Erläutern:** eigener Text mit Satzanfängen und Checkliste.
+6. **Urteilen:** Sachurteil zur Hypothese und Stellungnahme zur Bedeutung gewachsener Texte.
 7. **Zwischenquiz:** Rückblick auf die bisherige Einheit.
 
 Jede Station öffnet sich erst, wenn die vorige bearbeitet ist. **Für die Lehrkraft:** Mit `?lehrkraft` am Ende der Adresse sind alle Stationen sofort offen, zum Beispiel <https://simfischer.github.io/Exegese-Mose/?lehrkraft>.
@@ -38,9 +38,10 @@ Alle Texte stehen in [`js/inhalte.js`](js/inhalte.js). Das geht auch direkt auf 
 | Bibeltext, Erklärungen, Stolpersteine, Denkanstöße | `VERSE` |
 | Aufgaben der Stationen | `AUFGABEN` |
 | Station 3, Fragen und Rückmeldungen | `VERMUTUNG` |
-| Station 4, Aussagen und Merksatz | `AUSSAGEN`, `MERKSATZ`, `NOTIZ_SCHICHTEN` |
+| Station 4, Aussagen, Streitfall und Merksatz | `AUSSAGEN`, `STREITFALL`, `NOTIZ_SCHICHTEN`, `MERKSATZ` |
 | Station 5, Karten | `KARTEN` |
-| Station 6, Satzanfänge und Checkliste | `ERLAEUTERN` |
+| Station 6, Aufgaben, Satzanfänge, Checkliste, Erkenntnis | `URTEILEN` |
+| Fachbegriffe zum Antippen | `BEGRIFFE`, im Text als `[[Begriff]]` |
 | Quizfragen und Einstieg | `QUIZ`, `QUIZ_START` |
 | Satz zum Ergebnis | `EINORDNUNG` |
 
@@ -48,10 +49,11 @@ Texte stehen zwischen geraden Anführungszeichen `"…"`. Im Text selbst bitte n
 
 ## Fachliteratur zu den Hintergründen (Station 5)
 
-Nicht im Volltext geprüft sind Schmid, Gerhards (nur über die Rezension) und Gertz.
+Nicht im Volltext geprüft sind Schmid, Gerhards (nur über die Rezension), Gertz und Weimar (nur zitiert bei Obiorah / Okafor, S. 84).
 
 - Konrad Schmid: Moses Geburt und ihr literarisches Nachleben. In: Walter Bührer (Hg.): Schriftgelehrte Fortschreibungs- und Auslegungsprozesse (FAT II/108), Tübingen 2019, S. 159-177.
 - Meik Gerhards: Die Aussetzungsgeschichte des Mose (WMANT 109), Neukirchen-Vluyn 2006, vorgestellt von Reinhard Achenbach in: Theologische Literaturzeitung 7/2008, Sp. 790-791.
+- Peter Weimar: Exodus 1:1-2:10 als Eröffnungskomposition des Exodusbuches. In: Marc Vervenne (Hg.): Studies in the Book of Exodus, Leuven 1996, S. 179-208, hier S. 180-181 (Gegenposition: literarische Einheit).
 - M. J. Obiorah / N. C. Okafor: Moses’ mother in Exodus 2:1-10. In: Acta Theologica 40/1 (2020), S. 83-101, hier S. 87.
 - Text der Legende nach George A. Barton: Archaeology and the Bible, 3. Auflage, Philadelphia 1920, S. 310 (online: Internet Ancient History Sourcebook, Fordham University).
 - Joshua J. Spoelstra: Hebrew tevah. In: Journal for Semitics 23/2i (2014), S. 484-499, hier S. 484-485.

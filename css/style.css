@@ -182,6 +182,16 @@ textarea::placeholder { color: #7A6F66; font-style: italic; }
 .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: var(--luecke); margin-top: var(--luecke); }
 .zwei .merksatz { margin-top: 0; }
 
+/* Fachbegriffe */
+.begriff { position: relative; display: inline; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: inherit; text-decoration: underline dotted var(--akzent) 2px; text-underline-offset: .2em; }
+.begriff::after { content: ""; position: absolute; inset: -12px -6px; }
+.lexikon {
+  position: fixed; z-index: 10; left: 50%; bottom: calc(var(--fuss) + 1rem); transform: translateX(-50%); width: min(44rem, calc(100% - 2rem));
+  display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; padding: .9rem 1.3rem; background: var(--braun); color: #FFF; border-radius: var(--radius); line-height: 1.35;
+}
+.lexikon b { font-size: 1.15rem; }
+.lexikon .knopf { flex: none; color: var(--text); }
+
 /* Station 2 */
 .mitzeichen { display: flex; gap: .6rem; justify-content: space-between; align-items: center; }
 .mitzeichen i { flex: none; width: 26px; }
@@ -240,6 +250,29 @@ textarea::placeholder { color: #7A6F66; font-style: italic; }
 .aussagen { display: grid; grid-template-columns: 1fr 1fr; gap: var(--luecke); }
 .aussage { display: grid; gap: .6rem; align-content: start; }
 .satz { font-size: 1.15rem; line-height: 1.3; }
+.regeln { list-style: none; counter-reset: regel; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--luecke); margin-bottom: var(--luecke); }
+.regeln li { counter-increment: regel; background: var(--taupe-hell); line-height: 1.34; padding: .7rem 1.1rem .8rem; }
+.regeln li::before { content: counter(regel) ". "; font-weight: 600; }
+.indiz { display: grid; gap: .5rem; align-content: start; }
+.skala { display: flex; align-items: center; justify-content: space-between; line-height: 1.15; font-size: .98rem; }
+.skala span { white-space: nowrap; }
+.skala span:last-child { text-align: right; }
+.stufe { display: grid; place-items: center; width: 46px; height: 48px; padding: 0; border: 0; background: none; }
+.stufe i { display: block; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--linie); background: #FFF; transition: background-color .2s; }
+.stufe.st1 i { width: 30px; height: 30px; }
+.stufe.st2 i { width: 38px; height: 38px; }
+.stufe[aria-pressed="true"] i { background: var(--akzent); border-color: var(--akzent); }
+summary { min-height: 44px; display: inline-flex; align-items: center; cursor: pointer; color: var(--akzent); font-weight: 600; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "+"; width: 1.1em; font-size: 1.2em; line-height: 1; }
+[open] > summary::before { content: "\2212"; }
+details p { line-height: 1.34; }
+details p + p { margin-top: .35rem; }
+.waage { text-align: center; }
+.waage svg { display: block; width: 100%; max-width: 21rem; margin: .4rem auto 0; overflow: visible; }
+.balken, .schale { transition: transform .6s ease; }
+.balken { transform-origin: 160px 30px; }
+.seiten { display: flex; justify-content: space-between; max-width: 21rem; margin: 0 auto .3rem; font-weight: 600; }
 .mitte { display: flex; justify-content: center; margin-top: var(--luecke); }
 .merksatz { margin-top: var(--luecke); background: var(--taupe-hell); font-size: 1.12rem; }
 .merksatz h2 { font-size: .8rem; }
@@ -269,10 +302,17 @@ th, td { text-align: left; vertical-align: top; padding: .32rem .7rem .32rem 0; 
 tr:first-child > * { border-top: 0; font-weight: 600; }
 th:first-child { color: var(--akzent); font-weight: 600; width: 6rem; }
 
-/* Station 6: Erläutern */
+/* Station 6: Urteilen */
 .breitlinks { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
-.schreiben textarea { margin: 0 0 .6rem; min-height: 15rem; }
-.schreiben .reihe { justify-content: space-between; align-items: center; }
+.schreiben { margin-bottom: var(--luecke); }
+.schreiben h2 { letter-spacing: .18em; }
+.schreiben h4 { margin-top: .5rem; }
+.woerter { text-align: right; font-size: .9rem; color: var(--braun); margin-top: .2rem; }
+.meinungen { list-style: none; margin: .3rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+.meinungen li { background: var(--karte-2); border: 1px solid var(--taupe); border-radius: 10px; padding: .5rem .8rem; line-height: 1.28; font-style: italic; }
+.s6 .merksatz { margin-top: 0; }
+.schreiben .reihe { flex-wrap: nowrap; justify-content: space-between; align-items: center; }
+.schreiben .reihe .knopf { flex: none; }
 .klein { font-size: .9rem; line-height: 1.3; color: var(--braun); margin-top: .5rem; }
 .s6 .rechts .karte { padding: .7rem 1.2rem .8rem; }
 .s6 .rechts .karte + .karte { margin-top: .7rem; }

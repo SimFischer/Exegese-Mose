@@ -4,9 +4,9 @@
 (() => {
   "use strict";
 
-  const STATIONEN = ["Lesen", "Stolpersteine", "Vermutung", "Schichten", "Hintergründe", "Erläutern", "Zwischenquiz"];
-  const TITEL = ["Lesen", "Stolpersteine finden", "Eine Vermutung entwickeln", "Schichten freilegen", "Warum steht das da?", "Erläutern", "Zwischenquiz"];
-  const SPEICHER = "spurensuche-im-schilf-v2";
+  const STATIONEN = ["Lesen", "Stolpersteine", "Vermutung", "Schichten", "Hintergründe", "Urteilen", "Zwischenquiz"];
+  const TITEL = ["Lesen", "Stolpersteine finden", "Eine Vermutung entwickeln", "Schichten freilegen", "Warum steht das da?", "Urteilen", "Zwischenquiz"];
+  const SPEICHER = "spurensuche-im-schilf-v3";
   const STEINE = VERSE.filter((v) => v.stolperstein).map((v) => v.nr);
   const SCHWESTERVERSE = VERSE.filter((v) => v.schicht === "ergaenzung").map((v) => v.nr);
   const MIN_TEXT = 25;
@@ -19,14 +19,25 @@
   const buehne = $("#buehne");
   const vers = (nr) => VERSE.find((v) => v.nr === Number(nr));
 
+  /* ---------- Fachbegriffe: aus [[Begriff]] wird ein antippbares Wort -------- */
+  const begriffe = (text) => text.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, wort, form) =>
+    BEGRIFFE[wort] ? `<button type="button" class="begriff" data-begriff="${wort}">${form || wort}</button>` : form || wort);
+  (function einsetzen(o) {
+    for (const k in o) {
+      if (typeof o[k] === "string") o[k] = begriffe(o[k]);
+      else if (o[k] && typeof o[k] === "object") einsetzen(o[k]);
+    }
+  })([VERSE, AUFGABEN, VERMUTUNG, AUSSAGEN, STREITFALL, KARTEN, URTEILEN, QUIZ]);
+
   /* ---------- Spielstand ------------------------------------------------ */
   const leererStand = () => ({
     station: 1,
     geprueft: [],                                  // Verse, die in Station 2 fertig beurteilt sind
     vermutung: { schritt: 1, verse: [] },          // Station 3: Schritt 1 bis 4, 5 = geschafft
     geschaltet: false, zugeordnet: [],             // Station 4
+    gewichte: STREITFALL.indizien.map(() => null), // Streitfall: 2 = klar ergänzt bis -2 = klar von Anfang an
     gelesen: [],                                   // Station 5
-    notizen: { vermutung: "", schichten: "", erlaeuterung: "" },
+    notizen: { vermutung: "", schichten: "", urteil: "", stellung: "" },
     liste: [],                                     // Station 6: abgehakte Punkte
     quiz: null
   });
@@ -52,8 +63,9 @@
       stand.vermutung.verse = zahlen(v.verse, VERSE.map((x) => x.nr));
       stand.geschaltet = alt.geschaltet === true;
       stand.zugeordnet = zahlen(alt.zugeordnet, reihe(AUSSAGEN.length));
+      if (Array.isArray(alt.gewichte)) stand.gewichte = stand.gewichte.map((_, i) => ([-2, -1, 0, 1, 2].includes(alt.gewichte[i]) ? alt.gewichte[i] : null));
       stand.gelesen = zahlen(alt.gelesen, reihe(KARTEN.length));
-      stand.liste = zahlen(alt.liste, reihe(ERLAEUTERN.pruefliste.length));
+      stand.liste = zahlen(alt.liste, reihe(URTEILEN.pruefliste.length));
       for (const k in stand.notizen) if (typeof (alt.notizen || {})[k] === "string") stand.notizen[k] = alt.notizen[k];
       if (quizGueltig(alt.quiz)) stand.quiz = alt.quiz;
       if (alt.station >= 1 && alt.station <= STATIONEN.length) stand.station = Math.floor(alt.station);
@@ -74,7 +86,9 @@
     if (station === 4) {
       if (!stand.geschaltet) return "Blendet zuerst die Schicht aus";
       const n = AUSSAGEN.length - stand.zugeordnet.length;
-      return n ? `Noch ${n} ${n === 1 ? "Aussage" : "Aussagen"} zuzuordnen` : "";
+      if (n) return `Noch ${n} ${n === 1 ? "Aussage" : "Aussagen"} zuzuordnen`;
+      const g = stand.gewichte.filter((x) => x === null).length;
+      return g ? `Noch ${g} ${g === 1 ? "Indiz" : "Indizien"} zu gewichten` : "";
     }
     if (station === 5) {
       const n = KARTEN.length - stand.gelesen.length;
@@ -347,6 +361,43 @@
     requestAnimationFrame(schritt);
   }
 
+  /* Streitfall: Indizien gewichten, die Waage zeigt nur die eigene Gewichtung */
+  const STUFEN = [[2, "klar für"], [1, "eher für"], [0, "offen"], [-1, "eher für"], [-2, "klar für"]];
+  const streitfall = () => {
+    const S = STREITFALL;
+    const stufe = (i, [wert, wort]) => {
+      const name = wert === 0 ? "offen" : `${wort} „${wert > 0 ? S.links : S.rechts}“`;
+      return `<button type="button" class="stufe st${Math.abs(wert)}" data-indiz="${i}" data-wert="${wert}" aria-pressed="${stand.gewichte[i] === wert}" aria-label="${name}"><i></i></button>`;
+    };
+    return `<h2 class="abschnitt">${S.titel}</h2>
+      <ol class="regeln">${S.regeln.map((x) => `<li class="karte">${x}</li>`).join("")}</ol>
+      <div class="aussagen">${S.indizien.map((x, i) => `<section class="karte indiz"><p class="satz"><b>Indiz ${i + 1}:</b> ${x.text}</p>
+        <div class="skala" role="group" aria-label="Gewichtung von Indiz ${i + 1}"><span>${S.links}</span>${STUFEN.map((s) => stufe(i, s)).join("")}<span>${S.rechts}</span></div>
+        <details><summary>Argumentationshilfe</summary><p><b>${S.links}:</b> ${x.ergaenzt}</p><p><b>${S.rechts}:</b> ${x.anfang}</p></details></section>`).join("")}</div>
+      <div class="zwei"><section class="karte waage"><h2>Eure Waage</h2>
+        <svg viewBox="0 0 320 128" aria-hidden="true" fill="none" stroke="#5E5650" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M160 30V112M124 114H196"/><g class="balken"><path d="M50 30H270"/><circle cx="160" cy="30" r="6" fill="#8C6E54"/></g>
+          <g class="schale l"><path d="M50 30L24 74M50 30L76 74"/><path d="M18 74H82C80 90 66 96 50 96S20 90 18 74Z" fill="#EBD3B2"/></g>
+          <g class="schale r"><path d="M270 30L244 74M270 30L296 74"/><path d="M238 74H302C300 90 286 96 270 96S240 90 238 74Z" fill="#D5DDE0"/></g></svg>
+        <p class="seiten"><span>${S.links}</span><span>${S.rechts}</span></p><p id="waagentext" aria-live="polite"></p></section>
+      <section class="karte"><h2>Euer stärkstes Indiz</h2><p>${NOTIZ_SCHICHTEN.frage}</p>${notizfeld("schichten", NOTIZ_SCHICHTEN.feld, 4, "Euer stärkstes Indiz")}</section></div>
+      <section class="karte merksatz"><h2>Merke</h2><p>${begriffe(MERKSATZ)}</p></section>`;
+  };
+  const waagenurteil = () => {
+    const summe = stand.gewichte.reduce((x, y) => x + (y || 0), 0);
+    if (stand.gewichte.some((x) => x === null)) return "Die Waage bewegt sich mit jedem Indiz, das ihr gewichtet.";
+    if (!summe) return "Eure Waage ist ausgeglichen. Auch das ist ein mögliches Ergebnis.";
+    return `Eure Waage neigt sich ${Math.abs(summe) > 4 ? "deutlich" : "leicht"} zu „${summe > 0 ? STREITFALL.links : STREITFALL.rechts}“. Das ist eure Gewichtung, kein Beweis.`;
+  };
+  function waage() {
+    const summe = stand.gewichte.reduce((x, y) => x + (y || 0), 0);
+    const grad = -summe * 1.25, hub = Math.sin((grad * Math.PI) / 180) * 110;
+    $(".balken", buehne).style.transform = `rotate(${grad}deg)`;
+    $(".schale.l", buehne).style.transform = `translateY(${-hub}px)`;
+    $(".schale.r", buehne).style.transform = `translateY(${hub}px)`;
+    $("#waagentext").textContent = waagenurteil();
+  }
+
   function station4() {
     const falsch = {};   // Aussage, die zuletzt in das falsche Feld gelegt wurde
     const zuordnung = () => {
@@ -360,8 +411,8 @@
             <div class="wahlreihe">${knopf("bleibt", "Funktioniert noch")}${knopf("fehlt", "Geht verloren")}</div>
             <div aria-live="polite">${da ? `<p class="gut">${a.grund}</p>` : falsch[i] ? `<p class="schade"><b>Prüft das noch einmal.</b> ${a.tipp}</p>` : ""}</div></section>`;
         }).join("")}</div>
-        ${fertig ? `<div class="zwei"><section class="karte"><h2>Eure Notiz</h2><p>${NOTIZ_SCHICHTEN.frage}</p>${notizfeld("schichten", NOTIZ_SCHICHTEN.feld, 3, "Eure Notiz zu den Schichten")}</section>
-          <section class="karte merksatz"><h2>Merksatz</h2><p>${MERKSATZ}</p></section></div>` : ""}`;
+        ${fertig ? streitfall() : ""}`;
+      if (fertig) waage();
       notizenFuellen();
     };
 
@@ -388,7 +439,7 @@
     zuordnung();
 
     buehne.onclick = (e) => {
-      const schalter = e.target.closest("#schalter"), knopf = e.target.closest("[data-aussage]");
+      const schalter = e.target.closest("#schalter"), knopf = e.target.closest("[data-aussage]"), stufe = e.target.closest("[data-indiz]");
       if (schalter) {
         const weg = schalter.getAttribute("aria-checked") !== "true";
         schalter.setAttribute("aria-checked", weg);
@@ -401,6 +452,12 @@
         falsch[i] = AUSSAGEN[i].ort !== knopf.dataset.ort;
         if (!falsch[i]) { stand.zugeordnet.push(i); speichern(); rahmen(); }
         zuordnung();
+      } else if (stufe) {
+        stand.gewichte[stufe.dataset.indiz] = Number(stufe.dataset.wert);
+        speichern();
+        $$(".stufe", stufe.parentNode).forEach((k) => k.setAttribute("aria-pressed", k === stufe));
+        waage();
+        rahmen();
       }
     };
   }
@@ -445,27 +502,40 @@
     };
   }
 
-  /* ---------- Station 6: Erläutern ------------------------------------------------ */
+  /* ---------- Station 6: Urteilen ------------------------------------------------- */
   function station6() {
+    const U = URTEILEN, felder = ["urteil", "stellung"];
     const notiz = (titel, name) => stand.notizen[name].trim() ? `<div><h4>${titel}</h4><p class="zitat" data-zitat="${name}"></p></div>` : "";
-    const eigene = notiz("Eure Vermutung aus Station 3", "vermutung") + notiz("Eure Notiz aus Station 4", "schichten");
+    const gewichtet = stand.gewichte.every((x) => x !== null);
+    const eigene = notiz("Eure Vermutung aus Station 3", "vermutung") + (gewichtet ? `<div><h4>Eure Waage aus Station 4</h4><p>${waagenurteil()}</p></div>` : "") + notiz("Euer stärkstes Indiz", "schichten");
     buehne.innerHTML = `<div class="spalten breitlinks">
-      <div class="links">${kopf(6)}<section class="karte schreiben">${notizfeld("erlaeuterung", ERLAEUTERN.feld, 11, "Eure Erläuterung")}
-        <div class="reihe"><p id="woerter"></p><button type="button" class="knopf" id="kopieren">Text kopieren</button></div>
-        <p class="klein">Der Text bleibt nur auf diesem iPad gespeichert. Mit „Text kopieren“ könnt ihr ihn in eure Notizen einfügen.</p></section></div>
+      <div class="links">${kopf(6)}
+        <section class="karte schreiben"><h2>${U.urteil.titel}</h2><p>${U.urteil.aufgabe}</p>${notizfeld("urteil", U.urteil.feld, 7, "Euer Sachurteil")}<p class="woerter"></p></section>
+        <section class="karte schreiben"><h2>${U.stellung.titel}</h2><p>${U.stellung.aufgabe}</p>
+          <h4>Drei Meinungen, an denen ihr euch reiben könnt</h4><ul class="meinungen">${U.stellung.meinungen.map((m) => `<li>${m}</li>`).join("")}</ul>
+          ${notizfeld("stellung", U.stellung.feld, 6, "Eure Stellungnahme")}<p class="woerter"></p>
+          <div class="reihe"><p class="klein">Eure Texte bleiben nur auf diesem iPad gespeichert. Mit „Texte kopieren“ könnt ihr sie in eure Notizen einfügen.</p><button type="button" class="knopf" id="kopieren">Texte kopieren</button></div></section>
+        <section class="karte merksatz" id="erkenntnis" aria-live="polite"></section></div>
       <div class="rechts">
-        ${eigene ? `<section class="karte notizen"><h2>Eure Notizen</h2>${eigene}</section>` : ""}
-        <section class="karte"><h2>Satzanfänge</h2><ul class="hilfen">${ERLAEUTERN.hilfen.map((h) => `<li>${h}</li>`).join("")}</ul></section>
-        <section class="karte"><h2>Checkliste</h2>${ERLAEUTERN.pruefliste.map((p, i) => `<label class="haken"><input type="checkbox" data-punkt="${i}" ${stand.liste.includes(i) ? "checked" : ""}><span>${p}</span></label>`).join("")}</section>
+        ${eigene ? `<section class="karte notizen"><h2>Eure Vorarbeit</h2>${eigene}</section>` : ""}
+        <section class="karte"><h2>Satzanfänge</h2><ul class="hilfen">${U.hilfen.map((h) => `<li>${h}</li>`).join("")}</ul></section>
+        <section class="karte"><h2>Checkliste</h2>${U.pruefliste.map((p, i) => `<label class="haken"><input type="checkbox" data-punkt="${i}" ${stand.liste.includes(i) ? "checked" : ""}><span>${p}</span></label>`).join("")}</section>
       </div></div>`;
     $$("[data-zitat]", buehne).forEach((p) => { p.textContent = stand.notizen[p.dataset.zitat]; });
-    const zaehlen = () => {
-      const t = stand.notizen.erlaeuterung.trim(), n = t ? t.split(/\s+/).length : 0;
-      $("#woerter").textContent = `${n} ${n === 1 ? "Wort" : "Wörter"}`;
-      $("#kopieren").disabled = !n;
+    let gezeigt = null;
+    const pruefen = () => {
+      felder.forEach((f, i) => {
+        const t = stand.notizen[f].trim(), n = t ? t.split(/\s+/).length : 0;
+        $$(".woerter", buehne)[i].textContent = `${n} ${n === 1 ? "Wort" : "Wörter"}`;
+      });
+      $("#kopieren").disabled = !felder.some((f) => stand.notizen[f].trim());
+      const da = felder.every((f) => stand.notizen[f].trim().length >= 2 * MIN_TEXT);
+      if (da === gezeigt) return;
+      gezeigt = da;
+      $("#erkenntnis").innerHTML = `<h2>Erkenntnis</h2><p class="${da ? "erscheint" : "klein"}">${da ? U.erkenntnis : U.erkenntnisGesperrt}</p>`;
     };
-    notizenFuellen(zaehlen);
-    zaehlen();
+    notizenFuellen(pruefen);
+    pruefen();
     buehne.onclick = async (e) => {
       const punkt = e.target.closest("[data-punkt]");
       if (punkt) {
@@ -473,10 +543,17 @@
         stand.liste = punkt.checked ? [...stand.liste, i] : stand.liste.filter((x) => x !== i);
         speichern();
       } else if (e.target.closest("#kopieren")) {
-        const feld = $("[data-notiz]", buehne);
+        const text = felder.filter((f) => stand.notizen[f].trim()).map((f) => `${U[f].titel}\n${stand.notizen[f].trim()}`).join("\n\n");
         let ok = true;
-        try { await navigator.clipboard.writeText(feld.value); }
-        catch (f) { feld.select(); ok = document.execCommand("copy"); }
+        try { await navigator.clipboard.writeText(text); }
+        catch (f) {
+          const hilfe = document.createElement("textarea");
+          hilfe.value = text;
+          document.body.append(hilfe);
+          hilfe.select();
+          ok = document.execCommand("copy");
+          hilfe.remove();
+        }
         const k = $("#kopieren");
         if (k) k.textContent = ok ? "Kopiert" : "Bitte von Hand kopieren";
       }
@@ -566,6 +643,17 @@
   };
   $("#weiter").onclick = () => zeige(stand.station + 1);
   $("#zurueck").onclick = () => zeige(stand.station - 1);
+
+  const lexikon = $("#lexikon");
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-begriff]");
+    if (b) {
+      $("#lexikon-wort").textContent = b.dataset.begriff;
+      $("#lexikon-text").textContent = BEGRIFFE[b.dataset.begriff];
+      lexikon.hidden = false;
+    } else if (!e.target.closest("#lexikon") || e.target.closest("#lexikon-zu")) lexikon.hidden = true;
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") lexikon.hidden = true; });
 
   const dialog = $("#dialog");
   const neuStarten = () => {
