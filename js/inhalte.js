@@ -400,5 +400,3 @@ const EINORDNUNG = [
     text: "Die Arbeitsschritte liegen nah beieinander. Geht sie mit euren Arbeitsblättern noch einmal durch und versucht es erneut."
   }
 ];
-
-const AUSBLICK = "Ist euch aufgefallen, wer in dieser Geschichte handelt? Fast nur Frauen. Darum geht es in der nächsten Stunde.";

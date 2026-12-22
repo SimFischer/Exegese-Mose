@@ -539,8 +539,7 @@
             <p><b>${p}</b> von ${QUIZ.length}</p></div>
           <p>${EINORDNUNG.find((x) => p >= x.ab).text}</p>
           <div class="mitte"><button type="button" class="knopf" id="nochmal">Quiz wiederholen</button></div></section>
-        <section class="karte"><h2>Rückblick</h2><ul class="rueckblick">${QUIZ.map((f, i) => `<li>${q.antworten[i] === 0 ? HAKEN : KREUZ}<span>${f.thema}: <b>${f.richtig}</b></span></li>`).join("")}</ul></section></div>
-        <section class="karte ausblick"><img src="assets/ichthys.svg" alt="Fisch, Zeichen des Christentums"><div><h2>So geht es weiter</h2><p>${AUSBLICK}</p></div></section>`;
+        <section class="karte"><h2>Rückblick</h2><ul class="rueckblick">${QUIZ.map((f, i) => `<li>${q.antworten[i] === 0 ? HAKEN : KREUZ}<span>${f.thema}: <b>${f.richtig}</b></span></li>`).join("")}</ul></section></div>`;
       return;
     }
     const f = QUIZ[q.nr], texte = [f.richtig, ...f.falsch];

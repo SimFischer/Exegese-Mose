@@ -351,8 +351,6 @@ main.s7 { padding-bottom: .6rem; }
 @keyframes bogen { from { stroke-dasharray: 0 400; } }
 .rueckblick { list-style: none; margin: .4rem 0 0; padding: 0; }
 .rueckblick li { display: flex; gap: .6rem; align-items: center; padding: .2rem 0; line-height: 1.25; }
-.ausblick { display: flex; align-items: center; gap: 1.6rem; margin-top: var(--luecke); background: var(--taupe-hell); padding: 1rem 1.8rem; font-size: 1.15rem; }
-.ausblick img { flex: none; width: 8rem; height: auto; }
 
 /* Fuß */
 .fuss {

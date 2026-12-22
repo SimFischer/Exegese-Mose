@@ -42,7 +42,7 @@ Alle Texte stehen in [`js/inhalte.js`](js/inhalte.js). Das geht auch direkt auf 
 | Station 5, Karten | `KARTEN` |
 | Station 6, Satzanfänge und Checkliste | `ERLAEUTERN` |
 | Quizfragen und Einstieg | `QUIZ`, `QUIZ_START` |
-| Sätze am Ende | `EINORDNUNG`, `AUSBLICK` |
+| Satz zum Ergebnis | `EINORDNUNG` |
 
 Texte stehen zwischen geraden Anführungszeichen `"…"`. Im Text selbst bitte nur die deutschen Zeichen „…“ verwenden, sonst startet die App nicht. Kursiv: `<i>…</i>`, fett: `<b>…</b>`.
 
