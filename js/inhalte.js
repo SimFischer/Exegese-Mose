@@ -12,9 +12,6 @@ const BIBEL_QUELLE = "Exodus 2,1-10";
    szene         IDs der Gruppen in der Illustration, die aufleuchten
    erklaerung    Station 1, „Was steht hier?“
    schicht       "grund" oder "ergaenzung" (Station 4)
-   tipp          Station 2: Denkanstoß, wenn ein Stolperstein übersehen wird
-   stolperstein  Station 2: { titel, sehen, warum, schritt } oder null
-   ruhig         Station 2: Erklärung, warum hier nichts auffällt
    -------------------------------------------------------------------------- */
 const VERSE = [
   {
@@ -22,129 +19,224 @@ const VERSE = [
     text: "Und ein Mann aus dem Hause Levi ging und nahm die Tochter Levis zur Frau.",
     szene: ["haus-eltern"],
     erklaerung: "Ein Mann und eine Frau aus dem Stamm Levi heiraten.",
-    schicht: "grund",
-    tipp: "Lest V. 1 und V. 2 direkt hintereinander und danach V. 4. Wie viele Kinder hat das Paar?",
-    stolperstein: {
-      titel: "Mose wirkt wie das erste Kind",
-      sehen: "Ein Mann heiratet eine Frau. Gleich im nächsten Satz wird sie schwanger und bekommt einen Sohn. Von älteren Kindern ist keine Rede.",
-      warum: "Wer nur V. 1-3 liest, hält Mose für das erste Kind seiner Eltern: Auf die Heirat folgen unmittelbar Schwangerschaft und Geburt. In V. 4 steht jedoch eine Schwester am Ufer, die alt genug ist, um Wache zu halten und mit einer Prinzessin zu verhandeln. Nach Ex 7,7 ist außerdem sein Bruder Aaron drei Jahre älter. Beides steht in [[Spannung]] zum Anfang und stört die [[Kohärenz]] der Erzählung.",
-      schritt: "Literarkritik"
-    }
+    schicht: "grund"
   },
   {
     nr: 2,
     text: "Und die Frau wurde schwanger und gebar einen Sohn, und sie sah, dass er schön war. Da versteckte sie ihn drei Monate lang.",
     szene: ["mutter"],
     erklaerung: "Ein Sohn wird geboren und drei Monate versteckt. Hintergrund: Der Pharao hat befohlen, alle neugeborenen hebräischen Jungen in den Nil zu werfen (Ex 1,22).",
-    schicht: "grund",
-    tipp: "Achtet darauf, was die Mutter sieht. Wer „sieht“ ganz am Anfang der Bibel, dass etwas gut ist?",
-    stolperstein: {
-      titel: "Ein Satz wie in der Schöpfungserzählung",
-      sehen: "Die Mutter „sah, dass er schön war“. Im Hebräischen steht hier das Wort <i>tov</i>, das meistens „gut“ bedeutet.",
-      warum: "Fast wörtlich steht dieser Satz mehrmals in Gen 1: Gott „sah, dass es gut war“. Wer die Schöpfungserzählung kennt, hört sie hier mit. Der Satz sagt dann mehr als „Was für ein hübsches Kind“, denn er kann andeuten, dass mit diesem Kind etwas Neues beginnt. Solche Bezüge zwischen Texten nennt man [[Intertextualität]].",
-      schritt: "Traditionsgeschichte"
-    }
+    schicht: "grund"
   },
   {
     nr: 3,
     text: "Länger aber konnte sie ihn nicht versteckt halten. Und sie nahm für ihn einen Korb aus Papyrus und verklebte ihn mit Asphalt und Pech. Und sie legte das Kind hinein und legte ihn ins Schilf am Ufer des Nil.",
     szene: ["korb", "schilf"],
     erklaerung: "Die Mutter legt das Kind in einem abgedichteten Korb ins Schilf am Nil.",
-    schicht: "grund",
-    tipp: "Achtet auf den abgedichteten Korb. In welcher anderen biblischen Erzählung schützt etwas mit Pech Abgedichtetes vor dem Wasser?",
-    stolperstein: {
-      titel: "Ein Korb, der Arche heißt",
-      sehen: "Die Mutter dichtet einen Korb mit Asphalt und Pech ab. Im Hebräischen heißt dieser Korb <i>tevah</i>.",
-      warum: "Für einen gewöhnlichen Korb kennt das Hebräische andere Wörter. <i>Tevah</i> kommt in der hebräischen Bibel nur in zwei Erzählungen vor: hier und bei der Arche Noah (Gen 6-9), die ebenfalls mit Pech abgedichtet wird (Gen 6,14). Das ist kaum Zufall. Beide Erzählungen teilen das [[Motiv]], dass Leben mitten im bedrohlichen Wasser bewahrt wird.",
-      schritt: "Traditionsgeschichte"
-    }
+    schicht: "grund"
   },
   {
     nr: 4,
     text: "Seine Schwester aber blieb in einiger Entfernung stehen, um zu erfahren, was mit ihm geschehen würde.",
     szene: ["schwester"],
     erklaerung: "Die Schwester beobachtet aus der Entfernung.",
-    schicht: "ergaenzung",
-    tipp: "Prüft, wer hier auftritt. Wurde diese Person vorher schon einmal erwähnt?",
-    stolperstein: {
-      titel: "Eine Schwester aus dem Nichts",
-      sehen: "Auf einmal steht „seine Schwester“ am Ufer. Der Text nennt weder ihren Namen noch ihr Alter und erklärt nicht, woher sie kommt.",
-      warum: "Der Mann, die Frau und das Kind werden in V. 1-2 der Reihe nach eingeführt, die Schwester dagegen nicht. Der Text setzt sie als bekannt voraus, obwohl Mose eben noch wie das erste Kind wirkte. Zugleich hält die Handlung an: Das Kind liegt im Schilf, die Schwester steht da und wartet. Welche Funktion sie hat, zeigt sich erst in V. 7.",
-      schritt: "Literarkritik"
-    }
+    schicht: "ergaenzung"
   },
   {
     nr: 5,
     text: "Da kam die Tochter des Pharao herab, um sich am Nil zu waschen, während ihre Dienerinnen am Ufer des Nil auf und ab gingen. Und sie sah den Korb mitten im Schilf und schickte ihre Sklavin hin und ließ ihn holen.",
     szene: ["tochter-pharao", "dienerinnen"],
     erklaerung: "Die Tochter des Pharao kommt zum Baden und lässt den Korb holen.",
-    schicht: "grund",
-    stolperstein: null,
-    ruhig: "Die Tochter des Pharao ist zwar neu, wird aber klar eingeführt, und ihr Kommen ist begründet. V. 5 schließt gut an V. 3 an."
+    schicht: "grund"
   },
   {
     nr: 6,
     text: "Und sie öffnete ihn und erblickte das Kind, und sieh, es war ein weinender Knabe. Da hatte sie Mitleid mit ihm und sagte: Das ist eines von den Kindern der Hebräer.",
     szene: ["tochter-pharao", "korb"],
     erklaerung: "Sie hat Mitleid und erkennt ein hebräisches Kind.",
-    schicht: "grund",
-    stolperstein: null,
-    ruhig: "Der Satz führt V. 5 direkt weiter. Dass sie ein hebräisches Kind erkennt, passt zum Befehl des Pharao in Ex 1,22."
+    schicht: "grund"
   },
   {
     nr: 7,
     text: "Seine Schwester aber sagte zur Tochter des Pharao: Soll ich gehen und dir eine hebräische Amme rufen, damit sie das Kind für dich stillt?",
     szene: ["schwester", "tochter-pharao"],
     erklaerung: "Die Schwester bietet eine hebräische Amme an.",
-    schicht: "ergaenzung",
-    tipp: "Wo stand die Schwester in V. 4? Und was bewirkt ihr Vorschlag für die Mutter?",
-    stolperstein: {
-      titel: "Zur rechten Zeit am rechten Ort",
-      sehen: "Die Schwester steht plötzlich bei der Prinzessin und schlägt ihr ungefragt eine hebräische Amme vor.",
-      warum: "Drei Beobachtungen kommen zusammen. Erstens stand die Schwester eben noch „in einiger Entfernung“, jetzt spricht sie direkt mit der Königstochter. Zweitens fragt niemand, wer sie ist und woher sie von dem Kind weiß. Drittens hat ihr Vorschlag eine klare erzählerische Funktion: Er bringt die Mutter zurück, die nach V. 3 aus der Handlung verschwunden war. Was würde fehlen, wenn sie hier schwiege?",
-      schritt: "Literarkritik"
-    }
+    schicht: "ergaenzung"
   },
   {
     nr: 8,
     text: "Und die Tochter des Pharao sprach zu ihr: Geh! Da ging die junge Frau und rief die Mutter des Kindes.",
     szene: ["schwester", "amme-szene"],
     erklaerung: "Die Mutter wird als Amme gerufen.",
-    schicht: "ergaenzung",
-    stolperstein: null,
-    ruhig: "V. 8 setzt das Gespräch aus V. 7 fort. Der eigentliche Stolperstein liegt schon im Vorschlag der Schwester."
+    schicht: "ergaenzung"
   },
   {
     nr: 9,
     text: "Und die Tochter des Pharao sprach zu ihr: Nimm dieses Kind mit dir und stille es für mich, und ich werde dir deinen Lohn geben. Da nahm die Frau das Kind und stillte es.",
     szene: ["amme-szene"],
     erklaerung: "Die Mutter wird sogar dafür bezahlt, ihr eigenes Kind zu stillen.",
-    schicht: "ergaenzung",
-    stolperstein: null,
-    ruhig: "Dass die Mutter für das Stillen ihres eigenen Kindes bezahlt wird, ist überraschend, aber kein Bruch. V. 9 führt V. 7 zu Ende."
+    schicht: "ergaenzung"
   },
   {
     nr: 10,
     text: "Und das Kind wuchs heran, und sie brachte es der Tochter des Pharao, und es wurde ihr Sohn. Und sie nannte es Mose und sprach: Ich habe ihn ja aus dem Wasser gezogen.",
     szene: ["mose-gross"],
     erklaerung: "Mose wird Sohn der Pharaonentochter und bekommt seinen Namen.",
-    schicht: "grund",
-    tipp: "Wer gibt dem Kind den Namen, und aus welcher Sprache stammt die Erklärung?",
-    stolperstein: {
-      titel: "Hebräisch aus dem Mund einer Ägypterin",
-      sehen: "Die Tochter des Pharao gibt dem Kind einen Namen und begründet ihn mit einem hebräischen Wortspiel: <i>Mosche</i> klingt wie <i>maschah</i>, herausziehen.",
-      warum: "Warum sollte eine ägyptische Prinzessin einen Namen auf Hebräisch erklären? Viele Forschende halten „Mose“ für einen ägyptischen Namen, wie in Thutmosis. Das Wortspiel erschließt sich nur Menschen, die Hebräisch verstehen, also den Leserinnen und Lesern der Erzählung. Eine solche nachträgliche Herkunftserklärung nennt man [[Ätiologie]].",
-      schritt: "Namensdeutung"
-    }
+    schicht: "grund"
   }
 ];
+
+/* --------------------------------------------------------------------------
+   Station 2: langsam lesen
+   Jeder Schritt fragt nur nach dem, was bis dahin schon zu lesen war.
+   verse      um diese Verse geht es
+   vergleich  diese früheren Verse werden mit hervorgehoben
+   info       kurze Information vor der Frage (Runde 2)
+   wahl       Antworten, bei falschen steht unter "tipp" ein Hinweis
+   stein      Titel des Stolpersteins; fehlt er, läuft die Erzählung glatt
+   text       erscheint nach der richtigen Antwort
+   schritt    Etikett mit dem Arbeitsschritt
+   -------------------------------------------------------------------------- */
+const LESESTART = {
+  frage: "Ist euch beim Lesen in Station 1 etwas seltsam vorgekommen?",
+  glatt: "Nein, das liest sich flüssig",
+  seltsam: "Ja, irgendetwas",
+  text: "Entscheidet spontan. Danach lest ihr noch einmal, aber ganz langsam: Ihr wisst immer nur so viel, wie bis dahin im Text steht."
+};
+
+/* Steht vor dem ersten Schritt der zweiten Runde */
+const HEBRAEISCH = {
+  titel: "Runde 2: Blick ins Hebräische",
+  text: "Zwei Stolpersteine habt ihr am deutschen Text entdeckt. Drei weitere gehen in der Übersetzung fast verloren. Die Erzählung wurde auf Hebräisch geschrieben, und wer sie so liest, hört plötzlich mehr.",
+  knopf: "Drei Wörter untersuchen"
+};
+
+const LESESCHRITTE = [
+  {
+    runde: 1, verse: [1, 2],
+    frage: "Stellt euch vor, ihr kennt nur diese beiden Verse. Das wievielte Kind des Paares ist der Junge?",
+    wahl: [
+      { text: "Das erste", richtig: true },
+      { text: "Das zweite oder dritte", tipp: "Steht in V. 1-2 etwas von anderen Kindern? Achtet darauf, was zwischen Heirat und Geburt erzählt wird." }
+    ],
+    text: "So klingt es: Ein Paar heiratet, die Frau wird schwanger, ein Sohn kommt zur Welt. Von anderen Kindern ist keine Rede. <b>Behaltet das im Kopf.</b>"
+  },
+  {
+    runde: 1, verse: [3],
+    frage: "Wer ist laut Text dabei, als das Kind ins Schilf gelegt wird?",
+    wahl: [
+      { text: "Mutter und Vater", tipp: "Wer handelt in V. 3? Der Vater wird seit V. 1 nicht mehr erwähnt." },
+      { text: "Nur die Mutter", richtig: true },
+      { text: "Die ganze Familie", tipp: "Welche Personen nennt V. 3 wirklich?" }
+    ],
+    text: "Der Text erzählt nur von der Mutter und ihrem Kind. Sonst wird niemand erwähnt."
+  },
+  {
+    runde: 1, verse: [4], vergleich: [1, 2],
+    frage: "Moment mal. Schaut zurück auf V. 1-2. Was passt hier nicht zusammen?",
+    wahl: [
+      { text: "Die Schwester steht zu weit weg", tipp: "Der Abstand ist gut begründet, sie will nur beobachten. Fragt euch lieber: Wo kommt sie überhaupt her?" },
+      { text: "Das Kind liegt nicht mehr im Schilf", tipp: "Davon steht hier nichts. Denkt an eure erste Antwort: Das wievielte Kind ist der Junge?" },
+      { text: "Das erste Kind hat auf einmal eine große Schwester", richtig: true }
+    ],
+    stein: "Eine Schwester aus dem Nichts",
+    text: "Eben haben die Eltern geheiratet und, wie es schien, ihr erstes Kind bekommen. Drei Monate später steht da eine Schwester, die alt genug ist, um allein am Fluss aufzupassen. Wer schnell liest, merkt das kaum. Wenn zwei Aussagen nicht recht zusammenpassen, spricht man von einer [[Spannung]].",
+    schritt: "Literarkritik"
+  },
+  {
+    runde: 1, verse: [5, 6],
+    frage: "Auch die Tochter des Pharao ist neu. Warum stört das hier nicht?",
+    wahl: [
+      { text: "Sie passt zu allem, was vorher stand", richtig: true },
+      { text: "Sie kam schon in V. 1 vor", tipp: "In V. 1 ist die Tochter Levis gemeint, also die Mutter des Kindes." },
+      { text: "Wir erfahren ihren Namen", tipp: "Einen Namen bekommt sie nicht. Vergleicht sie mit der Schwester: Was war dort das Problem?" }
+    ],
+    text: "Der Text sagt sofort, wer sie ist und warum sie an den Nil kommt. Nichts davon widerspricht den Versen davor. <b>Eine neue Figur allein ist also noch kein Stolperstein.</b>"
+  },
+  {
+    runde: 1, verse: [7], vergleich: [4],
+    frage: "Da ist die Schwester wieder. Wo stand sie, als wir sie zuletzt gesehen haben?",
+    wahl: [
+      { text: "Direkt neben dem Korb", tipp: "Schaut noch einmal genau in V. 4." },
+      { text: "In einiger Entfernung", richtig: true },
+      { text: "Zu Hause bei der Mutter", tipp: "Schaut noch einmal genau in V. 4." }
+    ],
+    stein: "Die Schwester mischt sich ein",
+    text: "Jetzt redet sie auf einmal mit der Königstochter. Wie sie dorthin kam, wird nicht erzählt. Niemand fragt, wer sie ist und warum sie sich einmischt. Und sie hat sofort die perfekte Idee. Das geht erstaunlich glatt.",
+    schritt: "Literarkritik"
+  },
+  {
+    runde: 1, verse: [8, 9],
+    frage: "Die Mutter bekommt Geld dafür, dass sie ihr eigenes Kind stillt. Ist das auch ein Stolperstein?",
+    wahl: [
+      { text: "Ja, das widerspricht den Versen davor", tipp: "Welchem Vers genau? Überlegt, ob die Prinzessin weiß, wen sie da bezahlt." },
+      { text: "Nein, es überrascht nur", richtig: true }
+    ],
+    text: "Die Prinzessin weiß offenbar nicht, dass sie die Mutter vor sich hat. Das ist überraschend und auch ein bisschen komisch, aber es passt zu V. 7. <b>Eine Überraschung ist noch kein Widerspruch.</b>"
+  },
+  {
+    runde: 1, verse: [10],
+    frage: "Wann bekommt das Kind in dieser Erzählung seinen Namen?",
+    wahl: [
+      { text: "Gleich nach der Geburt, von der Mutter", tipp: "Sucht in V. 2 nach einem Namen. Findet ihr einen?" },
+      { text: "Erst ganz am Ende, von der Prinzessin", richtig: true }
+    ],
+    text: "Bis hierher war nur vom „Sohn“, vom „Kind“ und vom „Knaben“ die Rede. Auf Deutsch läuft der Schluss glatt. Wie die Prinzessin den Namen begründet, seht ihr euch gleich noch genauer an."
+  },
+  {
+    runde: 2, verse: [2],
+    info: "Für „schön“ steht im Hebräischen <i>tov</i>. Das heißt meistens „gut“. Man kann also auch übersetzen: <b>„Sie sah, dass er gut war.“</b>",
+    frage: "Aus welcher Erzählung kennt ihr so einen Satz?",
+    wahl: [
+      { text: "Die Zehn Gebote", tipp: "Dort geht es um Regeln. Sucht eine Erzählung, in der jemand etwas ansieht und es gut findet." },
+      { text: "Die Schöpfung", richtig: true },
+      { text: "Der Turmbau zu Babel", tipp: "Dort gefällt Gott gerade nicht, was er sieht. Denkt an den Anfang der Bibel." }
+    ],
+    stein: "Ein Satz wie bei der Schöpfung",
+    text: "„Und Gott sah, dass es gut war“: Dieser Satz kehrt in Gen 1 immer wieder. Wer ihn im Ohr hat, hört ihn hier mit. Dann geht es um mehr als ein hübsches Baby: Mit diesem Kind könnte etwas Neues beginnen. Solche Bezüge zwischen Texten heißen [[Intertextualität]].",
+    schritt: "Traditionsgeschichte"
+  },
+  {
+    runde: 2, verse: [3],
+    info: "Der Korb heißt im Hebräischen <i>tevah</i>. Dieses Wort kommt in der hebräischen Bibel <b>nur noch in einer einzigen anderen Erzählung</b> vor. Auch dort wird etwas mit Pech abgedichtet.",
+    frage: "Welche Erzählung könnte das sein?",
+    wahl: [
+      { text: "Jona und der große Fisch", tipp: "Wasser stimmt schon einmal. Aber was wird dort mit Pech abgedichtet?" },
+      { text: "Der Zug durch das Meer", tipp: "Wasser stimmt schon einmal. Aber was wird dort mit Pech abgedichtet?" },
+      { text: "Noah und die Flut", richtig: true }
+    ],
+    stein: "Eine Arche für ein Baby",
+    text: "<i>Tevah</i> ist das Wort für die Arche. Mose liegt sozusagen in einer winzigen Arche. Beide Male schützt ein abgedichteter Kasten das Leben mitten im gefährlichen Wasser. Dass gerade dieses seltene Wort hier steht, ist wohl kein Zufall.",
+    schritt: "Traditionsgeschichte"
+  },
+  {
+    runde: 2, verse: [10],
+    info: "Mose heißt auf Hebräisch <i>Mosche</i>. Das klingt wie <i>maschah</i>, <b>„herausziehen“</b>. Der Name ist hier also ein Wortspiel.",
+    frage: "Achtet darauf, wer hier spricht. Was ist seltsam?",
+    wahl: [
+      { text: "Eine Ägypterin macht ein hebräisches Wortspiel", richtig: true },
+      { text: "Das Kind lag gar nicht am Wasser", tipp: "Doch, der Korb stand im Schilf am Nil. Überlegt, woher die Prinzessin kommt." },
+      { text: "Mose hatte schon einen anderen Namen", tipp: "Davon steht nichts im Text. Überlegt, woher die Prinzessin kommt." }
+    ],
+    stein: "Hebräisch aus dem Mund einer Ägypterin",
+    text: "Warum sollte eine ägyptische Prinzessin einen Namen auf Hebräisch erklären? Das Wortspiel verstehen nur Menschen, die Hebräisch können, also die Leserinnen und Leser der Erzählung. Eine Erklärung, woher etwas kommt, nennt man [[Ätiologie]].",
+    schritt: "Namensdeutung"
+  }
+];
+
+const LESEENDE = {
+  titel: "Fünf Stolpersteine",
+  glatt: "Am Anfang las sich die Erzählung für euch flüssig. Beim langsamen Lesen kam das hier zum Vorschein:",
+  seltsam: "Ihr hattet gleich das Gefühl, dass etwas seltsam ist. Beim langsamen Lesen kam das hier zum Vorschein:",
+  text: "So arbeitet die Exegese: Sie liest langsam und fragt nach, wo andere weiterlesen."
+};
 
 /* --------------------------------------------------------------------------
    Aufgaben (Operatoren fett)
    -------------------------------------------------------------------------- */
 const AUFGABEN = {
   1: "<b>Lest</b> die Erzählung Vers für Vers. Tippt einen Vers an, um zu sehen, wo er im Bild spielt.",
-  2: "<b>Untersucht</b> jeden Vers und <b>entscheidet</b>: Läuft die Erzählung hier glatt weiter, oder kommt euch etwas seltsam vor?",
+  2: "<b>Lest</b> die Erzählung noch einmal ganz langsam und <b>vergleicht</b> jeden Schritt mit dem, was vorher stand.",
   3: "<b>Entwickelt</b> aus euren Stolpersteinen eine eigene Vermutung, wie der Text entstanden sein könnte.",
   4: "<b>Prüft</b>, ob die Erzählung ohne die Schwester noch funktioniert. <b>Ordnet</b> die Aussagen zu und <b>erörtert</b> danach zu zweit den Streitfall.",
   5: "<b>Informiert</b> euch über die Hintergründe. Überlegt bei jeder Karte zuerst selbst und dreht sie dann um.",
@@ -156,14 +248,14 @@ const AUFGABEN = {
    Station 3: eine eigene Vermutung entwickeln
    -------------------------------------------------------------------------- */
 const VERMUTUNG = {
-  figurFrage: "Schaut auf eure Stolpersteine. An welcher Figur hängen gleich mehrere davon? Tippt sie im Bild an oder wählt sie hier aus.",
+  figurFrage: "Schaut auf eure Stolpersteine. Welche Figur kommt in zwei davon vor? Tippt sie im Bild an oder wählt sie hier aus.",
   figuren: [
-    { id: "mutter", name: "Die Mutter", antwort: "Die Mutter wird in V. 1-2 eingeführt, und ihr Handeln ist gut begründet. Sucht eine Figur, die ohne Einführung auftaucht." },
-    { id: "schwester", name: "Die Schwester", richtig: true, antwort: "Genau. V. 1, V. 4 und V. 7 haben alle mit ihr zu tun: Am Anfang fehlt sie, dann ist sie plötzlich da, und sie weiß sofort Rat." },
-    { id: "tochter-pharao", name: "Die Tochter des Pharao", antwort: "Bei ihr fällt nur die Namenserklärung in V. 10 auf. Eine andere Figur kommt in mehreren Stolpersteinen vor." },
-    { id: "dienerinnen", name: "Die Dienerinnen", antwort: "Die Dienerinnen begleiten nur die Tochter des Pharao. Schaut noch einmal auf V. 1, V. 4 und V. 7." }
+    { id: "mutter", name: "Die Mutter", antwort: "Die Mutter kennen wir seit V. 1. Bei ihr passt alles zusammen. Sucht eine Figur, die plötzlich auftaucht." },
+    { id: "schwester", name: "Die Schwester", richtig: true, antwort: "Genau. In V. 4 ist sie plötzlich da, obwohl Mose wie das erste Kind wirkt. In V. 7 mischt sie sich ein und weiß sofort Rat." },
+    { id: "tochter-pharao", name: "Die Tochter des Pharao", antwort: "Bei ihr fällt nur die Namenserklärung in V. 10 auf. Eine andere Figur kommt in zwei Stolpersteinen vor." },
+    { id: "dienerinnen", name: "Die Dienerinnen", antwort: "Die Dienerinnen begleiten nur die Tochter des Pharao. Schaut noch einmal auf V. 4 und V. 7." }
   ],
-  versFrage: "Welche Verse hängen an der Schwester? Tippt alle Verse an, in denen sie handelt oder die nur wegen ihr geschehen.",
+  versFrage: "Stellt euch vor, es gäbe die Schwester nicht. Welche Verse könnten dann nicht so dastehen? Tippt sie alle an.",
   versFehlt: {
     4: "In einem Vers steht sie zum ersten Mal da und wartet.",
     7: "In einem Vers macht sie einen Vorschlag.",
@@ -175,10 +267,10 @@ const VERMUTUNG = {
   versRichtig: "Stimmt: V. 4 und V. 7-9. Vier von zehn Versen hängen an einer Figur, die am Anfang gar nicht vorkommt.",
   textFrage: "Wie könnt ihr euch das erklären? Schreibt eure Vermutung in ein bis zwei Sätzen auf. Denkt daran, dass biblische Texte oft über lange Zeit weitergegeben und bearbeitet wurden.",
   textFeld: "Wir vermuten, dass …",
-  wahlFrage: "Welche Erklärung setzt direkt bei euren Beobachtungen an und lässt sich als Nächstes prüfen?",
+  wahlFrage: "Welche dieser Erklärungen passt am besten zu euren Beobachtungen an V. 4 und V. 7?",
   wahl: [
     { text: "Beim Abschreiben ist ein Fehler passiert.", antwort: "Abschreibfehler betreffen meist einzelne Buchstaben, Wörter oder Zeilen. Danach fragt die Textkritik. Hier geht es aber um eine ganze Figur mit einer eigenen kleinen Handlung." },
-    { text: "Die Schwester stand von Anfang an in der Erzählung.", antwort: "Das ist eine ernsthafte Gegenposition, ihr braucht sie in Station 4 noch. Sie muss aber erklären, warum die Schwester nicht eingeführt wird und warum Mose zuerst wie das erste Kind wirkt. Welche Erklärung setzt genau dort an?" },
+    { text: "Die Schwester stand von Anfang an in der Erzählung.", antwort: "Das ist eine ernsthafte Gegenposition, ihr braucht sie in Station 4 noch. Sie muss aber erklären, warum die Schwester nicht eingeführt wird und warum Mose zuerst wie das erste Kind wirkt. Welche Erklärung kommt damit leichter zurecht?" },
     { text: "Die Schwester wurde erst später in die Erzählung eingefügt.", richtig: true, antwort: "Diese [[Hypothese]] kann beide Beobachtungen erklären: Eine ältere Fassung kannte nur die Eltern, das Kind und die Tochter des Pharao. Erst eine spätere [[Redaktion]] ergänzte die Schwester und die Amme. Viele Forschende sehen es so. Ob euch das überzeugt, entscheidet ihr später selbst." }
   ],
   geschafft: "Ihr habt selbst eine literarkritische Hypothese entwickelt. Jetzt könnt ihr sie prüfen: In Station 4 lässt sich die Schicht mit der Schwester ausblenden."
@@ -196,7 +288,7 @@ const AUSSAGEN = [
   { text: "Die Tochter des Pharao hat Mitleid und nimmt das Kind als Sohn an.", ort: "bleibt", tipp: "Schaut in V. 6 und V. 10.", grund: "Ihr Mitleid steht in V. 6, die Annahme als Sohn in V. 10. Beides gehört zur [[Grundschicht]]." },
   { text: "Mose verbringt seine erste Zeit bei seiner eigenen Mutter.", ort: "fehlt", tipp: "Wer stillt das Kind, und in welchem Vers?", grund: "Die Mutter kommt nur durch V. 7-9 zurück. Ohne sie verliert Mose früh die Verbindung zu seiner Familie und seinem Volk." },
   { text: "Der Name Mose wird erklärt.", ort: "bleibt", tipp: "Schaut in V. 10.", grund: "Die Namenserklärung steht in V. 10 und braucht die Schwester nicht." },
-  { text: "Es ist klar, wer in V. 10 mit „sie brachte es der Tochter des Pharao“ gemeint ist.", ort: "fehlt", tipp: "Blendet die Schicht aus und lest V. 6 und V. 10 hintereinander. Wer ist „sie“?", grund: "Ohne V. 9 fehlt die Frau, die das Kind bringt. Deshalb rechnen manche Forschende auch den Anfang von V. 10 zur Ergänzung. Hier hat unsere einfache Aufteilung also selbst eine Schwachstelle." }
+  { text: "Man versteht, wer in V. 10 das Kind zur Tochter des Pharao bringt.", ort: "fehlt", tipp: "Blendet die Schicht aus und lest V. 6 und V. 10 hintereinander. Wer ist „sie“?", grund: "Ohne V. 9 fehlt die Frau, die das Kind bringt. Deshalb rechnen manche Forschende auch den Anfang von V. 10 zur Ergänzung. Hier hat unsere einfache Aufteilung also selbst eine Schwachstelle." }
 ];
 
 const MERKSATZ = "Die Literarkritik untersucht die [[Kohärenz]] eines Textes. [[Spannung|Spannungen]], Brüche und [[Doppelung|Doppelungen]] können darauf hinweisen, dass er in mehreren Schritten gewachsen ist. Beweise liefert sie nicht, sie wägt Indizien ab.";
@@ -213,19 +305,19 @@ const STREITFALL = {
     "<b>Gewichten:</b> Legt nun die Rollen ab und einigt euch, wie stark das Indiz für eine der beiden Seiten spricht."
   ],
   indizien: [
-    { text: "Die Schwester tritt in V. 4 auf, ohne eingeführt zu werden.",
-      ergaenzt: "V. 1-2 stellen jede Figur vor und lassen Mose wie das erste Kind wirken. Die Schwester fällt aus diesem Muster heraus.",
-      anfang: "Erzählungen führen Figuren oft erst dann ein, wenn sie gebraucht werden. Ein knapper Stil ist noch kein Bruch." },
-    { text: "V. 5 schließt ohne Lücke an V. 3 an.",
-      ergaenzt: "V. 4 lässt sich herauslösen, ohne dass die Handlung stockt. Das passt zu einem nachträglichen Einschub.",
+    { text: "Die Schwester taucht in V. 4 plötzlich auf, obwohl Mose vorher wie das erste Kind wirkt.",
+      ergaenzt: "Wer die Erzählung in einem Zug schreibt, hätte die Schwester wohl schon vorher erwähnt.",
+      anfang: "Erzählungen stellen Figuren oft erst vor, wenn sie gebraucht werden. Dass Mose das erste Kind ist, steht nirgends ausdrücklich." },
+    { text: "Lässt man V. 4 weg, geht es von V. 3 zu V. 5 ohne Lücke weiter.",
+      ergaenzt: "Die Handlung braucht V. 4 an dieser Stelle nicht. Das passt zu einem späteren Einschub.",
       anfang: "Dass man einen Satz weglassen kann, beweist nicht, dass er einmal gefehlt hat." },
-    { text: "In V. 10 bringt „sie“ das Kind zur Tochter des Pharao. Gemeint ist die Frau aus V. 9.",
-      ergaenzt: "Möglicherweise gehört auch der Anfang von V. 10 zur Ergänzung. Dann bliebe eine ältere Fassung ohne diese Schwierigkeit übrig.",
-      anfang: "Der heutige Text setzt V. 7-9 voraus. Wer sie streicht, muss auch noch in V. 10 eingreifen." },
+    { text: "Lässt man V. 7-9 weg, weiß man in V. 10 nicht mehr, wer das Kind bringt.",
+      ergaenzt: "Vielleicht kam auch der Anfang von V. 10 erst später dazu. Dann hätte die ältere Fassung dieses Problem nicht gehabt.",
+      anfang: "V. 10 braucht V. 7-9. Wer diese Verse streicht, muss auch noch V. 10 verändern." },
     { text: "V. 4 bereitet V. 7 vor: Erst wartet die Schwester, dann greift sie ein.",
       ergaenzt: "Auch wer einen Text später erweitert, kann das planvoll tun. Beide Verse könnten gemeinsam eingefügt worden sein.",
-      anfang: "Die Erzählung baut Erwartung auf und löst sie ein. Das spricht für eine durchdachte Komposition." },
-    { text: "Nach Ex 7,7 ist Aaron drei Jahre älter als Mose. In Ex 2 kommt er nicht vor.",
+      anfang: "Die Erzählung macht neugierig und löst das später auf. Das wirkt von Anfang an so geplant." },
+    { text: "Mose hat auch einen Bruder: Aaron ist drei Jahre älter (Ex 7,7). In Ex 2 kommt er nicht vor.",
       ergaenzt: "Die ältere Erzählung wusste offenbar nichts von Geschwistern. Sie wären dann erst später mit Mose verbunden worden.",
       anfang: "Die Erzählung lässt offenbar weg, was sie nicht braucht. Dann ist auch das Schweigen über die Schwester in V. 1-2 kein Problem." },
     { text: "Es ist keine Handschrift erhalten, in der die Schwester fehlt.",
@@ -257,7 +349,7 @@ const KARTEN = [
   {
     bild: "korb", kurz: "Das Kind im Korb",
     frage: "Woher kommt das Motiv vom ausgesetzten Kind im Korb?",
-    denkt: "Überlegt: Kennt ihr andere Geschichten, in denen ein ausgesetztes Kind später berühmt wird?",
+    denkt: "Überlegt: Kennt ihr andere Geschichten, in denen ein ausgesetztes Kind später berühmt wird? Denkt an die Gründung Roms oder an Superman.",
     absaetze: [
       "Das [[Motiv]] vom ausgesetzten und geretteten Kind ist im Alten Orient verbreitet. Am bekanntesten ist die Legende über Sargon, der im 3. Jahrtausend v. Chr. König von Akkad in Mesopotamien war:"
     ],
@@ -289,7 +381,7 @@ const KARTEN = [
   {
     bild: "nil", kurz: "Rettung im Nil",
     frage: "Warum ist die Rettung ausgerechnet im Nil ironisch?",
-    denkt: "Überlegt: Was hatte der Pharao kurz vorher befohlen? Lest dazu Ex 1,22.",
+    denkt: "Überlegt: Was sollte nach dem Befehl des Pharao mit den neugeborenen Jungen geschehen? Ein Hinweis steht in Station 1 bei V. 2.",
     absaetze: [
       "Der Pharao fürchtet, dass die Israeliten zu zahlreich werden. Er befiehlt, alle neugeborenen hebräischen Jungen in den Nil zu werfen (Ex 1,22). Die Mutter legt ihr Kind tatsächlich in den Nil, aber in einem schützenden Korb. Aus dem Ort des Todes wird der Ort der Rettung.",
       "Auch die Retterin überrascht: Ausgerechnet die Tochter des Pharao widersetzt sich dem Befehl ihres Vaters. In der heutigen Fassung bezahlt sie sogar die Mutter dafür, das Kind zu stillen (V. 9).",

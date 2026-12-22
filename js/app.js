@@ -6,8 +6,8 @@
 
   const STATIONEN = ["Lesen", "Stolpersteine", "Vermutung", "Schichten", "Hintergründe", "Urteilen", "Zwischenquiz"];
   const TITEL = ["Lesen", "Stolpersteine finden", "Eine Vermutung entwickeln", "Schichten freilegen", "Warum steht das da?", "Urteilen", "Zwischenquiz"];
-  const SPEICHER = "spurensuche-im-schilf-v3";
-  const STEINE = VERSE.filter((v) => v.stolperstein).map((v) => v.nr);
+  const SPEICHER = "spurensuche-im-schilf-v4";
+  const STEINE = LESESCHRITTE.filter((s) => s.stein);
   const SCHWESTERVERSE = VERSE.filter((v) => v.schicht === "ergaenzung").map((v) => v.nr);
   const MIN_TEXT = 25;
   /* Mit ?lehrkraft am Ende der Adresse sind alle Stationen sofort offen. */
@@ -27,12 +27,12 @@
       if (typeof o[k] === "string") o[k] = begriffe(o[k]);
       else if (o[k] && typeof o[k] === "object") einsetzen(o[k]);
     }
-  })([VERSE, AUFGABEN, VERMUTUNG, AUSSAGEN, STREITFALL, KARTEN, URTEILEN, QUIZ]);
+  })([VERSE, LESESCHRITTE, AUFGABEN, VERMUTUNG, AUSSAGEN, STREITFALL, KARTEN, URTEILEN, QUIZ]);
 
   /* ---------- Spielstand ------------------------------------------------ */
   const leererStand = () => ({
     station: 1,
-    geprueft: [],                                  // Verse, die in Station 2 fertig beurteilt sind
+    gelesenBis: 0, eindruck: "",                   // Station 2: erledigte Schritte und erster Eindruck
     vermutung: { schritt: 1, verse: [] },          // Station 3: Schritt 1 bis 4, 5 = geschafft
     geschaltet: false, zugeordnet: [],             // Station 4
     gewichte: STREITFALL.indizien.map(() => null), // Streitfall: 2 = klar ergänzt bis -2 = klar von Anfang an
@@ -57,7 +57,8 @@
   function laden() {
     try {
       const alt = JSON.parse(localStorage.getItem(SPEICHER)) || {};
-      stand.geprueft = zahlen(alt.geprueft, VERSE.map((v) => v.nr));
+      if (alt.gelesenBis >= 0 && alt.gelesenBis <= LESESCHRITTE.length) stand.gelesenBis = Math.floor(alt.gelesenBis);
+      if (["glatt", "seltsam"].includes(alt.eindruck)) stand.eindruck = alt.eindruck;
       const v = alt.vermutung || {};
       if (v.schritt >= 1 && v.schritt <= 5) stand.vermutung.schritt = Math.floor(v.schritt);
       stand.vermutung.verse = zahlen(v.verse, VERSE.map((x) => x.nr));
@@ -79,8 +80,8 @@
   /* Was in einer Station noch zu tun ist, bevor es weitergeht ("" = fertig) */
   function offen(station) {
     if (station === 2) {
-      const n = VERSE.length - stand.geprueft.length;
-      return n ? `Noch ${n} ${n === 1 ? "Vers" : "Verse"} zu untersuchen` : "";
+      const n = LESESCHRITTE.length - stand.gelesenBis;
+      return n ? `Noch ${n} ${n === 1 ? "Schritt" : "Schritte"}` : "";
     }
     if (station === 3) return stand.vermutung.schritt < 5 ? "Entwickelt zuerst eure Vermutung" : "";
     if (station === 4) {
@@ -119,6 +120,8 @@
       t.oninput = () => { stand.notizen[t.dataset.notiz] = t.value; speichern(); if (danach) danach(); };
     });
   }
+
+  const steinliste = () => STEINE.map((s) => `<li><b>V. ${s.verse[0]}</b> ${s.stein}</li>`).join("");
 
   /* Karte umdrehen, die unsichtbare Seite ist für Vorleseprogramme verborgen */
   function wenden(karte, auf, sofort = false) {
@@ -184,12 +187,11 @@
     };
   }
 
-  /* ---------- Station 2: Stolpersteine --------------------------------------
-     Jeder Vers wird beurteilt. Wird ein Stolperstein übersehen, gibt es erst
-     einen Denkanstoß und beim zweiten Mal die Erkenntnis. */
+  /* ---------- Station 2: langsam lesen --------------------------------------
+     Runde 1 deckt den Text Schritt für Schritt auf, Runde 2 schaut ins
+     Hebräische. Erst die richtige Antwort dreht die Karte um. */
   function station2() {
-    const angestossen = new Set();
-    let aktuell = 0;
+    const S = LESESCHRITTE;
     buehne.innerHTML = `<div class="spalten">
       <div class="links">${kopf(2)}<div class="karte bibel">
         ${VERSE.map((v) => `<button type="button" class="vers mitzeichen" data-vers="${v.nr}"><span>${verstext(v)}</span><i></i></button>`).join("")}
@@ -200,62 +202,89 @@
         <div class="wende" aria-live="polite"><div class="wende-innen" id="fund"><div class="seite vorn"></div><div class="seite hinten"></div></div></div>
       </div></div>`;
     const karte = $("#fund"), vorn = $(".vorn", karte), hinten = $(".hinten", karte);
+    const stellen = (s) => (s.verse.length > 1 ? `Vers ${s.verse[0]}-${s.verse[s.verse.length - 1]}` : `Vers ${s.verse[0]}`);
+    let nr = -1;   // gezeigter Schritt, -1 = keiner
 
-    const zaehlen = () => {
-      const funde = STEINE.filter((n) => stand.geprueft.includes(n)).length;
-      $("#z1").innerHTML = `<b>${stand.geprueft.length} von ${VERSE.length}</b> Versen untersucht`;
-      $("#z2").innerHTML = `${STEIN}<b>${funde} von ${STEINE.length}</b> Stolpersteinen gefunden`;
+    const markieren = () => {
+      const fertig = S.slice(0, stand.gelesenBis), s = S[nr];
+      const bis = !s || s.runde > 1 || stand.gelesenBis > 6 ? VERSE.length : Math.max(...s.verse, ...fertig.flatMap((x) => x.verse));
+      $("#z1").innerHTML = `<b>${stand.gelesenBis} von ${S.length}</b> Schritten`;
+      $("#z2").innerHTML = `${STEIN}<b>${fertig.filter((x) => x.stein).length} von ${STEINE.length}</b> Stolpersteinen`;
       $$(".vers", buehne).forEach((k) => {
-        const nr = Number(k.dataset.vers), da = stand.geprueft.includes(nr), stein = vers(nr).stolperstein;
-        k.classList.toggle("gefunden", da && !!stein);
-        k.classList.toggle("aktiv", nr === aktuell);
-        $("i", k).innerHTML = da ? (stein ? STEIN : HAKEN) + `<span class="nur-vorlesen">${stein ? "Stolperstein" : "untersucht"}</span>` : "";
+        const n = Number(k.dataset.vers), da = fertig.filter((x) => x.verse.includes(n)), stein = da.some((x) => x.stein);
+        k.classList.toggle("gefunden", stein);
+        k.classList.toggle("aktiv", !!s && s.verse.includes(n));
+        k.classList.toggle("vergleich", !!s && (s.vergleich || []).includes(n));
+        k.classList.toggle("spaeter", n > bis);
+        k.disabled = !da.length;
+        $("i", k).innerHTML = da.length ? (stein ? STEIN : HAKEN) + `<span class="nur-vorlesen">${stein ? "Stolperstein" : "gelesen"}</span>` : "";
       });
     };
-    const urteilen = (v, tipp) => {
-      vorn.innerHTML = `<h3>Vers ${v.nr}</h3>
-        ${tipp ? `<div class="denkanstoss erscheint"><b>Schaut noch einmal genauer hin.</b> ${v.tipp}</div>` : `<p class="gross">Was meint ihr zu diesem Vers?</p>`}
-        <div class="urteil"><button type="button" class="knopf gross" data-urteil="glatt">Läuft glatt weiter</button>
-        <button type="button" class="knopf gross" data-urteil="seltsam">Kommt uns seltsam vor</button></div>`;
+    const zurFrage = () => {
+      nr = stand.gelesenBis;
+      const s = S[nr];
+      vorn.className = "seite vorn frageseite";
+      vorn.innerHTML = `<h3>${stellen(s)}</h3>${s.info ? `<p class="info">${s.info}</p>` : ""}<p class="gross">${s.frage}</p>
+        <div class="wahlspalte">${s.wahl.map((w, i) => `<button type="button" class="antwort" data-wahl="${i}"><span>${w.text}</span></button>`).join("")}</div><div class="hinweis"></div>`;
+      wenden(karte, false);
+      markieren();
+      const ziel = $(`.vers[data-vers="${s.verse[s.verse.length - 1]}"]`);
+      requestAnimationFrame(() => hinscrollen(ziel));   // erst nach dem Seitenwechsel, der nach oben springt
     };
-    const erkenntnis = (v, satz) => {
-      const s = v.stolperstein, nr = VERSE.map((x) => x.nr).find((n) => !stand.geprueft.includes(n));
-      hinten.innerHTML = `<h3>Vers ${v.nr}</h3>${satz ? `<p class="urteilssatz">${satz}</p>` : ""}
-        ${s ? `<p class="fundtitel">${s.titel}</p>
-          <div><h4>Das steht da</h4><p>${s.sehen}</p></div><div><h4>Darum fällt es auf</h4><p>${s.warum}</p></div>${schild(s.schritt)}` : `<p>${v.ruhig}</p>`}
-        ${nr ? `<button type="button" class="knopf" data-vers="${nr}">Weiter mit Vers ${nr}</button>` : `<p><b>Alle Verse untersucht.</b> Tippt einen Vers an, um die Erkenntnis noch einmal zu lesen, oder geht weiter zu Station 3.</p>`}`;
+    const zwischen = (inhalt) => {
+      nr = -1;
+      vorn.className = "seite vorn";
+      vorn.innerHTML = inhalt;
+      wenden(karte, false);
+      markieren();
+    };
+    const weiter = () => {
+      const n = stand.gelesenBis;
+      if (!n && !stand.eindruck) zwischen(`<p class="gross">${LESESTART.frage}</p>
+        <div class="urteil"><button type="button" class="knopf gross" data-eindruck="glatt">${LESESTART.glatt}</button><button type="button" class="knopf gross" data-eindruck="seltsam">${LESESTART.seltsam}</button></div><p>${LESESTART.text}</p>`);
+      else if (n === S.length) zwischen(`<p class="fundtitel">${LESEENDE.titel}</p><p>${LESEENDE[stand.eindruck || "glatt"]}</p>
+        <ul class="steinliste">${steinliste()}</ul><p>${LESEENDE.text}</p>`);
+      else if (S[n].runde > 1 && S[n - 1].runde === 1) zwischen(`<p class="fundtitel">${HEBRAEISCH.titel}</p><p>${HEBRAEISCH.text}</p>
+        <button type="button" class="knopf voll" id="runde2">${HEBRAEISCH.knopf}</button>`);
+      else zurFrage();
+    };
+    const aufdecken = (i) => {
+      nr = i;
+      const s = S[i];
+      hinten.innerHTML = `<h3>${stellen(s)}</h3>
+        <p class="ausgang ${s.stein ? "stein" : ""}">${s.stein ? STEIN + "Stolperstein" : HAKEN + "Läuft glatt weiter"}</p>
+        ${s.stein ? `<p class="fundtitel">${s.stein}</p>` : ""}<p class="fundtext">${s.text}</p>${s.schritt ? schild(s.schritt) : ""}
+        <button type="button" class="knopf voll" id="weiterlesen">${stand.gelesenBis === S.length ? "Zur Übersicht" : "Weiterlesen"}</button>`;
+      markieren();
     };
 
-    vorn.innerHTML = stand.geprueft.length
-      ? `<p class="gross">Tippt den nächsten Vers an.</p>`
-      : `<p class="gross">Beginnt mit Vers 1 und geht alle Verse durch.</p><p>Fragt euch jedes Mal: Passt das zu dem, was vorher stand? Wird jede Figur vorgestellt? Klingt etwas nach einer anderen Geschichte?</p>`;
     wenden(karte, false, true);
-    zaehlen();
+    weiter();
 
     buehne.onclick = (e) => {
-      const wahl = e.target.closest("[data-vers]"), urteil = e.target.closest("[data-urteil]");
-      if (wahl) {
-        aktuell = Number(wahl.dataset.vers);
-        const v = vers(aktuell);
-        if (stand.geprueft.includes(aktuell)) { wenden(karte, false, true); erkenntnis(v, ""); wenden(karte, true); }
-        else { urteilen(v, angestossen.has(aktuell)); wenden(karte, false); }
-        zaehlen();
-        hinscrollen($(`.vers[data-vers="${aktuell}"]`));
-      } else if (urteil) {
-        const v = vers(aktuell), seltsam = urteil.dataset.urteil === "seltsam";
-        if (v.stolperstein && !seltsam && !angestossen.has(aktuell)) {
-          angestossen.add(aktuell);
-          urteilen(v, true);
-          return;
-        }
-        stand.geprueft.push(aktuell);
+      const wahl = e.target.closest("[data-wahl]"), eindruck = e.target.closest("[data-eindruck]"), zurueck = e.target.closest("[data-vers]");
+      if (eindruck) {
+        stand.eindruck = eindruck.dataset.eindruck;
         speichern();
-        erkenntnis(v, v.stolperstein
-          ? (seltsam ? "Gut beobachtet, hier liegt ein Stolperstein." : "Hier liegt doch ein Stolperstein. Er ist leicht zu übersehen.")
-          : (seltsam ? "Das kann man seltsam finden, ein Bruch im Text ist es aber nicht." : "Stimmt, hier läuft die Erzählung glatt weiter."));
+        zurFrage();
+      } else if (wahl) {
+        const w = S[nr].wahl[wahl.dataset.wahl];
+        if (w.richtig) {
+          stand.gelesenBis++;
+          speichern();
+          aufdecken(nr);
+          wenden(karte, true);
+          rahmen();
+        } else {
+          $$("[data-wahl]", vorn).forEach((k) => k.classList.toggle("falsch", k === wahl));
+          $(".hinweis", vorn).innerHTML = `<p class="denkanstoss erscheint"><b>Schaut noch einmal hin.</b> ${w.tipp}</p>`;
+        }
+      } else if (e.target.closest("#runde2")) zurFrage();
+      else if (e.target.closest("#weiterlesen")) weiter();
+      else if (zurueck) {
+        const n = Number(zurueck.dataset.vers);
+        aufdecken(S.slice(0, stand.gelesenBis).map((s) => s.verse.includes(n)).lastIndexOf(true));
         wenden(karte, true);
-        zaehlen();
-        rahmen();
       }
     };
   }
@@ -296,7 +325,7 @@
     buehne.innerHTML = `<div class="spalten">
       <div class="links">${kopf(3)}<div id="schritte"></div></div>
       <div class="rechts"><div class="szene antippbar">${ILLU.svg}</div>
-        <section class="karte spuren"><h2>Eure Stolpersteine</h2><ul>${STEINE.map((n) => `<li><b>V. ${n}</b> ${vers(n).stolperstein.titel}</li>`).join("")}</ul></section></div></div>`;
+        <section class="karte spuren"><h2>Eure Stolpersteine</h2><ul>${steinliste()}</ul></section></div></div>`;
     zeigeSchritt(false);
 
     buehne.onclick = (e) => {

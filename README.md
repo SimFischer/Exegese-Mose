@@ -7,7 +7,7 @@ Die App ist für iPads im Querformat und für den Beamer gebaut.
 ## Ablauf
 
 1. **Lesen:** Text und Bild Vers für Vers erschließen.
-2. **Stolpersteine:** jeden Vers beurteilen, danach erscheint die Erklärung.
+2. **Stolpersteine:** den Text Schritt für Schritt langsam lesen. Jede Frage lässt sich mit dem lösen, was bis dahin dasteht. Eine zweite Runde schaut auf drei hebräische Wörter.
 3. **Vermutung:** aus den Stolpersteinen selbst eine Hypothese zur Schwester entwickeln.
 4. **Schichten:** die Schicht ausblenden, Aussagen zuordnen, danach zu zweit den Streitfall austragen und Indizien gewichten.
 5. **Hintergründe:** fünf Karten mit Hintergrundwissen.
@@ -35,7 +35,8 @@ Alle Texte stehen in [`js/inhalte.js`](js/inhalte.js). Das geht auch direkt auf 
 | Was | Wo in `js/inhalte.js` |
 |---|---|
 | Stellenangabe unter dem Bibeltext | `BIBEL_QUELLE` (ganz oben) |
-| Bibeltext, Erklärungen, Stolpersteine, Denkanstöße | `VERSE` |
+| Bibeltext und Erklärungen (Station 1) | `VERSE` |
+| Station 2, Fragen, Hinweise und Stolpersteine | `LESESCHRITTE`, `LESESTART`, `HEBRAEISCH`, `LESEENDE` |
 | Aufgaben der Stationen | `AUFGABEN` |
 | Station 3, Fragen und Rückmeldungen | `VERMUTUNG` |
 | Station 4, Aussagen, Streitfall und Merksatz | `AUSSAGEN`, `STREITFALL`, `NOTIZ_SCHICHTEN`, `MERKSATZ` |
