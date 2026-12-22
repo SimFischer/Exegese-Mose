@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Spurensuche im Schilf: Ex 2,1-10</title>
+  <meta name="description" content="Lern-App zur Literarkritik an Exodus 2,1-10 für den Religionsunterricht.">
+  <meta name="theme-color" content="#EBE4DD">
+  <link rel="icon" href="assets/ichthys.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link rel="preload" href="assets/fonts/EBGaramond-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="kopf">
+    <img class="logo" src="assets/logo.png" alt="Gymnasium Kronwerk" width="232" height="230">
+    <div class="marke">
+      <img src="assets/crosses.png" alt="" width="600" height="300">
+      <p>Spurensuche im Schilf</p>
+    </div>
+    <button type="button" class="knopf leise" id="neustart">Neu starten</button>
+  </header>
+
+  <nav class="fortschritt" aria-label="Stationen"><ol id="stationen"></ol></nav>
+
+  <main id="buehne"></main>
+
+  <footer class="fuss">
+    <button type="button" class="knopf" id="zurueck">Zurück</button>
+    <p id="fussnotiz" aria-live="polite"></p>
+    <button type="button" class="knopf voll" id="weiter">Weiter</button>
+  </footer>
+
+  <dialog id="dialog" aria-labelledby="dialog-titel">
+    <h2 id="dialog-titel">Neu starten</h2>
+    <p>Alle Funde, Notizen und Quizpunkte werden gelöscht.</p>
+    <div class="reihe">
+      <button type="button" class="knopf" id="dialog-nein">Abbrechen</button>
+      <button type="button" class="knopf voll" id="dialog-ja">Neu starten</button>
+    </div>
+  </dialog>
+
+  <div class="drehen"><p>Bitte dreht das iPad ins Querformat.</p></div>
+
+  <noscript>Für diese App muss JavaScript eingeschaltet sein.</noscript>
+
+  <script src="js/inhalte.js"></script>
+  <script src="js/illustration.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
